@@ -1,6 +1,6 @@
 {
-  "generated_at": 1796705018.2158837,
-  "analysis_file_age_min": 4.8,
+  "generated_at": 1796705126.9243202,
+  "analysis_file_age_min": 6.6,
   "macro": {
     "blackout": false,
     "events": [],
@@ -66,7 +66,7 @@
       "riesgo_pct": 0.46,
       "tamaño_usd": 10000.0,
       "is_mock": false,
-      "cooldown_min": 187
+      "cooldown_min": 185
     },
     {
       "symbol": "HBARUSDT.P",
