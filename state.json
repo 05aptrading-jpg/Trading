@@ -1,6 +1,6 @@
 {
-  "generated_at": 1796742446.5069506,
-  "analysis_file_age_min": 5.6,
+  "generated_at": 1796743406.6039343,
+  "analysis_file_age_min": 5.7,
   "macro": {
     "blackout": false,
     "events": [
@@ -17,9 +17,9 @@
         "previous": 21000,
         "actual": 16500,
         "unit": null,
-        "when": "hace 2 h 46 min",
+        "when": "hace 3 h 2 min",
         "date_label": "mar 8 dic 06:15",
-        "minutes_until": -166,
+        "minutes_until": -182,
         "blackout": false,
         "visible": true
       },
@@ -36,9 +36,9 @@
         "previous": 16500,
         "actual": 9000,
         "unit": null,
-        "when": "hace 1 h 46 min",
+        "when": "hace 2 h 2 min",
         "date_label": "mar 8 dic 07:15",
-        "minutes_until": -106,
+        "minutes_until": -122,
         "blackout": false,
         "visible": true
       },
@@ -55,9 +55,9 @@
         "previous": 1.9,
         "actual": -2,
         "unit": "%",
-        "when": "hace 1 h 31 min",
+        "when": "hace 1 h 47 min",
         "date_label": "mar 8 dic 07:30",
-        "minutes_until": -91,
+        "minutes_until": -107,
         "blackout": false,
         "visible": true
       },
@@ -74,9 +74,9 @@
         "previous": -135.08,
         "actual": -149.68,
         "unit": "$",
-        "when": "hace 1 h 31 min",
+        "when": "hace 1 h 47 min",
         "date_label": "mar 8 dic 07:30",
-        "minutes_until": -91,
+        "minutes_until": -107,
         "blackout": false,
         "visible": true
       },
@@ -95,7 +95,7 @@
         "unit": "%",
         "when": "en 23 h",
         "date_label": "mié 9 dic 09:00",
-        "minutes_until": 1438,
+        "minutes_until": 1422,
         "blackout": false,
         "visible": true
       },
@@ -114,7 +114,7 @@
         "unit": "%",
         "when": "en 23 h",
         "date_label": "mié 9 dic 09:00",
-        "minutes_until": 1438,
+        "minutes_until": 1422,
         "blackout": false,
         "visible": true
       },
@@ -133,7 +133,7 @@
         "unit": null,
         "when": "en 1 d",
         "date_label": "mié 9 dic 10:00",
-        "minutes_until": 1498,
+        "minutes_until": 1482,
         "blackout": false,
         "visible": true
       },
@@ -152,7 +152,7 @@
         "unit": "%",
         "when": "en 1 d 3 h",
         "date_label": "mié 9 dic 13:00",
-        "minutes_until": 1678,
+        "minutes_until": 1662,
         "blackout": false,
         "visible": true
       },
@@ -171,7 +171,7 @@
         "unit": "%",
         "when": "en 1 d 22 h",
         "date_label": "jue 10 dic 07:30",
-        "minutes_until": 2788,
+        "minutes_until": 2772,
         "blackout": false,
         "visible": true
       },
@@ -190,7 +190,7 @@
         "unit": null,
         "when": "en 1 d 22 h",
         "date_label": "jue 10 dic 07:30",
-        "minutes_until": 2788,
+        "minutes_until": 2772,
         "blackout": false,
         "visible": true
       },
@@ -207,9 +207,9 @@
         "previous": 9000,
         "actual": 9000,
         "unit": null,
-        "when": "en 6 d 22 h",
+        "when": "en 6 d 21 h",
         "date_label": "mar 15 dic 07:15",
-        "minutes_until": 9973,
+        "minutes_until": 9957,
         "blackout": false,
         "visible": true
       },
@@ -228,7 +228,7 @@
         "unit": null,
         "when": "en 6 d 22 h",
         "date_label": "mar 15 dic 07:30",
-        "minutes_until": 9988,
+        "minutes_until": 9972,
         "blackout": false,
         "visible": true
       },
@@ -247,7 +247,7 @@
         "unit": "%",
         "when": "en 6 d 22 h",
         "date_label": "mar 15 dic 07:30",
-        "minutes_until": 9988,
+        "minutes_until": 9972,
         "blackout": false,
         "visible": true
       },
@@ -266,7 +266,7 @@
         "unit": "%",
         "when": "en 7 d 22 h",
         "date_label": "mié 16 dic 07:30",
-        "minutes_until": 11428,
+        "minutes_until": 11412,
         "blackout": false,
         "visible": true
       },
@@ -285,7 +285,7 @@
         "unit": "%",
         "when": "en 8 d 22 h",
         "date_label": "jue 17 dic 07:30",
-        "minutes_until": 12868,
+        "minutes_until": 12852,
         "blackout": false,
         "visible": true
       },
@@ -304,7 +304,7 @@
         "unit": null,
         "when": "en 13 d 23 h",
         "date_label": "mar 22 dic 09:00",
-        "minutes_until": 20158,
+        "minutes_until": 20142,
         "blackout": false,
         "visible": true
       },
@@ -323,7 +323,7 @@
         "unit": "%",
         "when": "en 14 d 22 h",
         "date_label": "mié 23 dic 07:30",
-        "minutes_until": 21508,
+        "minutes_until": 21492,
         "blackout": false,
         "visible": true
       },
@@ -342,7 +342,7 @@
         "unit": "%",
         "when": "en 14 d 22 h",
         "date_label": "mié 23 dic 07:30",
-        "minutes_until": 21508,
+        "minutes_until": 21492,
         "blackout": false,
         "visible": true
       },
@@ -361,7 +361,7 @@
         "unit": null,
         "when": "en 30 d 22 h",
         "date_label": "vie 8 ene 07:30",
-        "minutes_until": 44548,
+        "minutes_until": 44532,
         "blackout": false,
         "visible": true
       },
@@ -380,13 +380,13 @@
         "unit": "%",
         "when": "en 30 d 22 h",
         "date_label": "vie 8 ene 07:30",
-        "minutes_until": 44548,
+        "minutes_until": 44532,
         "blackout": false,
         "visible": true
       }
     ],
     "active_events": [],
-    "minutes_to_next": 238,
+    "minutes_to_next": 222,
     "next_event": {
       "name": "Decisión de tipos FED (FOMC)",
       "title": "Interest Rate",
@@ -402,7 +402,7 @@
       "unit": "%",
       "when": "en 1 d 3 h",
       "date_label": "mié 9 dic 13:00",
-      "minutes_until": 1678,
+      "minutes_until": 1662,
       "blackout": false,
       "visible": true
     },
@@ -414,22 +414,22 @@
       "veredicto": "ESPERAR",
       "sesgo": "RANGO",
       "confianza": "Nulo",
-      "filtros": 3,
+      "filtros": 4,
       "razones": [
-        "F1 Squeeze bajista (rojo oscuro, mom -0.10%)",
+        "F1 Squeeze bajista (rojo oscuro, mom -0.16%)",
         "F2 ADX 14.2 sin fuerza confirmada",
-        "F3 EMAs sin alineación (Precio 46,781.90, EMA10 47,287.50, EMA55 47,113.89)",
-        "F4 Precio a 1.69% del POC (lejos)",
-        "F5 Momentum débil (-0.10%)",
+        "F3 EMAs sin alineación (Precio 46,642.10, EMA10 47,262.09, EMA55 47,108.89)",
+        "F4 Precio a 1.99% del POC (lejos)",
+        "F5 Squeeze activo + momentum -0.16%",
         "F6 Squeeze activo con recorrido",
-        "F7 BTC 4H bajista 2.23%"
+        "F7 BTC 4H bajista 2.52%"
       ],
-      "current_price": 46781.9,
+      "current_price": 46642.1,
       "poc_price": 47587.4,
-      "adx": 14.19,
-      "funding": 9e-06,
-      "open_interest": 872215861.0,
-      "btc_4h_pct": -0.022267,
+      "adx": 14.24,
+      "funding": 1.6e-05,
+      "open_interest": 857039421.5,
+      "btc_4h_pct": -0.025188,
       "entry": null,
       "stop_loss": null,
       "take_profit": null,
@@ -437,7 +437,7 @@
       "riesgo_pct": null,
       "tamaño_usd": null,
       "is_mock": false,
-      "cooldown_min": 10
+      "cooldown_min": 0
     },
     {
       "symbol": "ETHUSDT.P",
@@ -446,29 +446,29 @@
       "confianza": "Medio (5/7)",
       "filtros": 5,
       "razones": [
-        "F1 Squeeze bajista (rojo oscuro, mom -0.34%)",
-        "F2 ADX 12.0 sin fuerza confirmada",
-        "F3 Precio 1,418.52 < EMA10 1,437.76 < EMA55 1,445.06 (bajista)",
-        "F4 Precio a 2.10% del POC (lejos)",
-        "F5 Squeeze activo + momentum -0.34%",
+        "F1 Squeeze bajista (rojo oscuro, mom -0.32%)",
+        "F2 ADX 12.1 sin fuerza confirmada",
+        "F3 Precio 1,418.10 < EMA10 1,437.69 < EMA55 1,445.05 (bajista)",
+        "F4 Precio a 2.13% del POC (lejos)",
+        "F5 Squeeze activo + momentum -0.32%",
         "F6 Squeeze activo con recorrido",
-        "F7 BTC 4H bajista 2.23%",
-        "RiskGuard OK: R:R 2.50, riesgo 2.15%"
+        "F7 BTC 4H bajista 2.52%",
+        "RiskGuard OK: R:R 2.50, riesgo 2.18%"
       ],
-      "current_price": 1418.52,
+      "current_price": 1418.1,
       "poc_price": 1448.99,
-      "adx": 12.0,
-      "funding": 4.9e-05,
-      "open_interest": 329062029.78,
-      "btc_4h_pct": -0.022267,
-      "entry": 1418.52,
+      "adx": 12.09,
+      "funding": 4.8e-05,
+      "open_interest": 343575545.39,
+      "btc_4h_pct": -0.025188,
+      "entry": 1418.1,
       "stop_loss": 1448.99,
-      "take_profit": 1342.345,
+      "take_profit": 1340.875,
       "rr_ratio": 2.5,
-      "riesgo_pct": 2.15,
-      "tamaño_usd": 4655.46,
+      "riesgo_pct": 2.18,
+      "tamaño_usd": 4590.81,
       "is_mock": false,
-      "cooldown_min": 234
+      "cooldown_min": 218
     },
     {
       "symbol": "HBARUSDT.P",
@@ -479,27 +479,27 @@
       "razones": [
         "F1 Squeeze bajista (rojo oscuro, mom -0.26%)",
         "F2 ADX 12.7 sin fuerza confirmada",
-        "F3 Precio 0.04888 < EMA10 0.04918 < EMA55 0.04924 (bajista)",
-        "F4 Precio a 1.39% del POC (lejos)",
+        "F3 Precio 0.04890 < EMA10 0.04919 < EMA55 0.04924 (bajista)",
+        "F4 Precio a 1.35% del POC (lejos)",
         "F5 Squeeze activo + momentum -0.26%",
         "F6 Squeeze activo con recorrido",
-        "F7 BTC 4H bajista 2.23%",
-        "RiskGuard OK: R:R 2.50, riesgo 1.41%"
+        "F7 BTC 4H bajista 2.52%",
+        "RiskGuard OK: R:R 2.50, riesgo 1.37%"
       ],
-      "current_price": 0.04888,
+      "current_price": 0.0489,
       "poc_price": 0.04957,
       "adx": 12.69,
       "funding": 0.0001,
-      "open_interest": 1012148.51128,
-      "btc_4h_pct": -0.022267,
-      "entry": 0.04888,
+      "open_interest": 965330.73101,
+      "btc_4h_pct": -0.025188,
+      "entry": 0.0489,
       "stop_loss": 0.04957,
-      "take_profit": 0.047155,
+      "take_profit": 0.047225,
       "rr_ratio": 2.5,
-      "riesgo_pct": 1.41,
-      "tamaño_usd": 7084.06,
+      "riesgo_pct": 1.37,
+      "tamaño_usd": 7298.51,
       "is_mock": false,
-      "cooldown_min": 234
+      "cooldown_min": 218
     }
   ],
   "log": [
