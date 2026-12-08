@@ -76,6 +76,14 @@
   .events{display:flex; flex-wrap:wrap; gap:8px}
   .event{font-size:11px; border:1px solid var(--line); border-radius:8px; padding:5px 9px; background:#0b1218}
   .event b{color:var(--amber); font-weight:600}
+  .event.critical{border-color:#6b1e2c; background:#2a0f14}
+  .event.high{border-color:#6b4a12; background:#2a1f0c}
+  .event.medium{border-color:#243a4d}
+  .event .tag{font-size:9px; letter-spacing:.06em; padding:1px 5px; border-radius:4px; text-transform:uppercase; border:1px solid currentColor}
+  .event .tag.critical{color:var(--red)}
+  .event .tag.high{color:var(--amber)}
+  .event .tag.medium{color:var(--dim)}
+  .event .meta{color:#5a6b7c; margin-top:2px}
   .log{margin:0; font-size:10.8px; color:#8ea2b4; white-space:pre-wrap; max-height:190px; overflow:auto}
   .foot{margin-top:16px; color:#5a6b7c; font-size:10.5px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px}
   .err{border-color:#6b1e2c; color:var(--red)}
@@ -99,7 +107,7 @@
 <div class="grid" id="cards"></div>
 
 <div class="panel">
-  <h2>Calendario económico (±2h)</h2>
+  <h2>Calendario macro · por importancia</h2>
   <div class="events" id="events"><span class="badge">Sin eventos próximos</span></div>
 </div>
 
@@ -221,8 +229,14 @@ function render(state){
 
   const ev = document.getElementById("events");
   const events = (state.macro && state.macro.events) || [];
+  const tierTag = {critical:"crítico", high:"alto", medium:"medio"};
   ev.innerHTML = events.length
-    ? events.map(e => `<div class="event"><b>${esc(e.name || "evento")}</b> · ${esc(e.category || "")} · en ${esc(e.minutes_until ?? "?")} min</div>`).join("")
+    ? events.slice(0, 10).map(e => {
+        const tier = e.tier || "medium";
+        return `<div class="event ${tier}"><span class="tag ${tier}">${tierTag[tier] || ""}</span> ` +
+               `<b>${esc(e.name || "evento")}</b>` +
+               `<div class="meta">${esc(e.date_label || "")} · ${esc(e.when || "")}</div></div>`;
+      }).join("")
     : '<span class="badge">Sin eventos próximos</span>';
 
   document.getElementById("log").textContent = (state.log || []).join("\n") || "—";
@@ -240,7 +254,8 @@ async function fetchState(){
   for (let intento = 0; intento < ENDPOINTS.length; intento++){
     const url = ENDPOINTS[(apiIdx + intento) % ENDPOINTS.length];
     try{
-      const r = await fetch(url, {cache:"no-store"});
+      const bust = (url.includes("?") ? "&" : "?") + "t=" + Date.now();
+      const r = await fetch(url + bust, {cache:"no-store"});
       if (r.ok){
         const data = await r.json();
         if (!data.error){ apiIdx = (apiIdx + intento) % ENDPOINTS.length; return data; }
