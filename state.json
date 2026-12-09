@@ -1,5 +1,5 @@
 {
-  "generated_at": 1796799086.4927106,
+  "generated_at": 1796800046.4617994,
   "analysis_file_age_min": 5.7,
   "macro": {
     "blackout": true,
@@ -17,9 +17,9 @@
         "previous": 3.75,
         "actual": null,
         "unit": "%",
-        "when": "en 8 h",
+        "when": "en 7 h",
         "date_label": "mié 9 dic 09:00",
-        "minutes_until": 494,
+        "minutes_until": 478,
         "blackout": false,
         "visible": true
       },
@@ -36,9 +36,9 @@
         "previous": 0.8,
         "actual": null,
         "unit": "%",
-        "when": "en 8 h",
+        "when": "en 7 h",
         "date_label": "mié 9 dic 09:00",
-        "minutes_until": 494,
+        "minutes_until": 478,
         "blackout": false,
         "visible": true
       },
@@ -55,9 +55,9 @@
         "previous": 49.2,
         "actual": null,
         "unit": null,
-        "when": "en 9 h",
+        "when": "en 8 h",
         "date_label": "mié 9 dic 10:00",
-        "minutes_until": 554,
+        "minutes_until": 538,
         "blackout": false,
         "visible": true
       },
@@ -74,9 +74,9 @@
         "previous": null,
         "actual": null,
         "unit": "%",
-        "when": "en 12 h",
+        "when": "en 11 h",
         "date_label": "mié 9 dic 13:00",
-        "minutes_until": 734,
+        "minutes_until": 718,
         "blackout": true,
         "visible": true
       },
@@ -95,7 +95,7 @@
         "unit": "%",
         "when": "en 1 d 6 h",
         "date_label": "jue 10 dic 07:30",
-        "minutes_until": 1844,
+        "minutes_until": 1828,
         "blackout": false,
         "visible": true
       },
@@ -114,7 +114,7 @@
         "unit": null,
         "when": "en 1 d 6 h",
         "date_label": "jue 10 dic 07:30",
-        "minutes_until": 1844,
+        "minutes_until": 1828,
         "blackout": false,
         "visible": true
       },
@@ -133,7 +133,7 @@
         "unit": null,
         "when": "en 6 d 6 h",
         "date_label": "mar 15 dic 07:15",
-        "minutes_until": 9029,
+        "minutes_until": 9013,
         "blackout": false,
         "visible": true
       },
@@ -152,7 +152,7 @@
         "unit": null,
         "when": "en 6 d 6 h",
         "date_label": "mar 15 dic 07:30",
-        "minutes_until": 9044,
+        "minutes_until": 9028,
         "blackout": false,
         "visible": true
       },
@@ -171,7 +171,7 @@
         "unit": "%",
         "when": "en 6 d 6 h",
         "date_label": "mar 15 dic 07:30",
-        "minutes_until": 9044,
+        "minutes_until": 9028,
         "blackout": false,
         "visible": true
       },
@@ -190,7 +190,7 @@
         "unit": "%",
         "when": "en 7 d 6 h",
         "date_label": "mié 16 dic 07:30",
-        "minutes_until": 10484,
+        "minutes_until": 10468,
         "blackout": false,
         "visible": true
       },
@@ -209,7 +209,7 @@
         "unit": "%",
         "when": "en 8 d 6 h",
         "date_label": "jue 17 dic 07:30",
-        "minutes_until": 11924,
+        "minutes_until": 11908,
         "blackout": false,
         "visible": true
       },
@@ -226,9 +226,28 @@
         "previous": 103.3,
         "actual": null,
         "unit": null,
-        "when": "en 13 d 8 h",
+        "when": "en 13 d 7 h",
         "date_label": "mar 22 dic 09:00",
-        "minutes_until": 19214,
+        "minutes_until": 19198,
+        "blackout": false,
+        "visible": true
+      },
+      {
+        "name": "Vivienda (inicios/permisos)",
+        "title": "Building Permits Final",
+        "category": "hse",
+        "tier": "high",
+        "tier_label": "Alto",
+        "importance": "high",
+        "time": "2026-12-23T13:00:00+00:00",
+        "timestamp": 1798030800.0,
+        "forecast": null,
+        "previous": 1.297,
+        "actual": null,
+        "unit": "%",
+        "when": "en 14 d 5 h",
+        "date_label": "mié 23 dic 07:00",
+        "minutes_until": 20518,
         "blackout": false,
         "visible": true
       },
@@ -247,7 +266,7 @@
         "unit": "%",
         "when": "en 14 d 6 h",
         "date_label": "mié 23 dic 07:30",
-        "minutes_until": 20564,
+        "minutes_until": 20548,
         "blackout": false,
         "visible": true
       },
@@ -266,7 +285,7 @@
         "unit": "%",
         "when": "en 14 d 6 h",
         "date_label": "mié 23 dic 07:30",
-        "minutes_until": 20564,
+        "minutes_until": 20548,
         "blackout": false,
         "visible": true
       },
@@ -285,7 +304,7 @@
         "unit": null,
         "when": "en 30 d 6 h",
         "date_label": "vie 8 ene 07:30",
-        "minutes_until": 43604,
+        "minutes_until": 43588,
         "blackout": false,
         "visible": true
       },
@@ -304,7 +323,7 @@
         "unit": "%",
         "when": "en 30 d 6 h",
         "date_label": "vie 8 ene 07:30",
-        "minutes_until": 43604,
+        "minutes_until": 43588,
         "blackout": false,
         "visible": true
       }
@@ -323,14 +342,14 @@
         "previous": null,
         "actual": null,
         "unit": "%",
-        "when": "en 12 h",
+        "when": "en 11 h",
         "date_label": "mié 9 dic 13:00",
-        "minutes_until": 734,
+        "minutes_until": 718,
         "blackout": true,
         "visible": true
       }
     ],
-    "minutes_to_next": 134,
+    "minutes_to_next": 118,
     "next_event": {
       "name": "Ventas de viviendas usadas",
       "title": "Existing Home Sales",
@@ -344,9 +363,9 @@
       "previous": 3.75,
       "actual": null,
       "unit": "%",
-      "when": "en 8 h",
+      "when": "en 7 h",
       "date_label": "mié 9 dic 09:00",
-      "minutes_until": 494,
+      "minutes_until": 478,
       "blackout": false,
       "visible": true
     },
@@ -360,35 +379,11 @@
       "confianza": "Blackout macro",
       "filtros": 0,
       "razones": [
-        "Blackout macro: Decisión de tipos FED (FOMC) en 734 min"
+        "Blackout macro: Decisión de tipos FED (FOMC) en 718 min"
       ],
-      "current_price": 47427.3,
-      "poc_price": 47547.3,
-      "adx": 9.98,
-      "funding": 5.2e-05,
-      "open_interest": 822412888.5,
-      "btc_4h_pct": 0.00012,
-      "entry": null,
-      "stop_loss": null,
-      "take_profit": null,
-      "rr_ratio": null,
-      "riesgo_pct": null,
-      "tamaño_usd": null,
-      "is_mock": false,
-      "cooldown_min": 0
-    },
-    {
-      "symbol": "ETHUSDT.P",
-      "veredicto": "NO OPERAR",
-      "sesgo": "Alto (Blackout)",
-      "confianza": "Blackout macro",
-      "filtros": 0,
-      "razones": [
-        "Blackout macro: Decisión de tipos FED (FOMC) en 734 min"
-      ],
-      "current_price": 3500.0,
+      "current_price": 65000.0,
       "poc_price": null,
-      "adx": 22.0,
+      "adx": 24.5,
       "funding": 0.0,
       "open_interest": null,
       "btc_4h_pct": 0.0,
@@ -402,20 +397,44 @@
       "cooldown_min": 0
     },
     {
+      "symbol": "ETHUSDT.P",
+      "veredicto": "NO OPERAR",
+      "sesgo": "Alto (Blackout)",
+      "confianza": "Blackout macro",
+      "filtros": 0,
+      "razones": [
+        "Blackout macro: Decisión de tipos FED (FOMC) en 718 min"
+      ],
+      "current_price": 1419.48,
+      "poc_price": 1411.21,
+      "adx": 14.15,
+      "funding": -1.48e-05,
+      "open_interest": 462762208.99,
+      "btc_4h_pct": 0.006075,
+      "entry": null,
+      "stop_loss": null,
+      "take_profit": null,
+      "rr_ratio": null,
+      "riesgo_pct": null,
+      "tamaño_usd": null,
+      "is_mock": false,
+      "cooldown_min": 0
+    },
+    {
       "symbol": "HBARUSDT.P",
       "veredicto": "NO OPERAR",
       "sesgo": "Alto (Blackout)",
       "confianza": "Blackout macro",
       "filtros": 0,
       "razones": [
-        "Blackout macro: Decisión de tipos FED (FOMC) en 734 min"
+        "Blackout macro: Decisión de tipos FED (FOMC) en 718 min"
       ],
-      "current_price": 0.04714,
-      "poc_price": 0.04914,
-      "adx": 23.07,
-      "funding": 4.6e-05,
-      "open_interest": 838838.57029,
-      "btc_4h_pct": 0.00012,
+      "current_price": 0.04719,
+      "poc_price": 0.04906,
+      "adx": 23.72,
+      "funding": 2.8e-05,
+      "open_interest": 840311.58456,
+      "btc_4h_pct": 0.006075,
       "entry": null,
       "stop_loss": null,
       "take_profit": null,
