@@ -1,5 +1,5 @@
 {
-  "generated_at": 1796814446.4030316,
+  "generated_at": 1796815406.4959092,
   "analysis_file_age_min": 5.7,
   "macro": {
     "blackout": true,
@@ -17,9 +17,9 @@
         "previous": 3.75,
         "actual": null,
         "unit": "%",
-        "when": "en 3 h 58 min",
+        "when": "en 3 h 42 min",
         "date_label": "mié 9 dic 09:00",
-        "minutes_until": 238,
+        "minutes_until": 222,
         "blackout": true,
         "visible": true
       },
@@ -36,9 +36,9 @@
         "previous": 0.8,
         "actual": null,
         "unit": "%",
-        "when": "en 3 h 58 min",
+        "when": "en 3 h 42 min",
         "date_label": "mié 9 dic 09:00",
-        "minutes_until": 238,
+        "minutes_until": 222,
         "blackout": false,
         "visible": true
       },
@@ -55,9 +55,9 @@
         "previous": 49.2,
         "actual": null,
         "unit": null,
-        "when": "en 4 h 58 min",
+        "when": "en 4 h 42 min",
         "date_label": "mié 9 dic 10:00",
-        "minutes_until": 298,
+        "minutes_until": 282,
         "blackout": false,
         "visible": true
       },
@@ -76,7 +76,7 @@
         "unit": "%",
         "when": "en 7 h",
         "date_label": "mié 9 dic 13:00",
-        "minutes_until": 478,
+        "minutes_until": 462,
         "blackout": true,
         "visible": true
       },
@@ -95,7 +95,7 @@
         "unit": "%",
         "when": "en 1 d 2 h",
         "date_label": "jue 10 dic 07:30",
-        "minutes_until": 1588,
+        "minutes_until": 1572,
         "blackout": false,
         "visible": true
       },
@@ -114,7 +114,7 @@
         "unit": null,
         "when": "en 1 d 2 h",
         "date_label": "jue 10 dic 07:30",
-        "minutes_until": 1588,
+        "minutes_until": 1572,
         "blackout": false,
         "visible": true
       },
@@ -131,9 +131,9 @@
         "previous": 9000,
         "actual": 9000,
         "unit": null,
-        "when": "en 6 d 2 h",
+        "when": "en 6 d 1 h",
         "date_label": "mar 15 dic 07:15",
-        "minutes_until": 8773,
+        "minutes_until": 8757,
         "blackout": false,
         "visible": true
       },
@@ -152,7 +152,7 @@
         "unit": null,
         "when": "en 6 d 2 h",
         "date_label": "mar 15 dic 07:30",
-        "minutes_until": 8788,
+        "minutes_until": 8772,
         "blackout": false,
         "visible": true
       },
@@ -171,7 +171,7 @@
         "unit": "%",
         "when": "en 6 d 2 h",
         "date_label": "mar 15 dic 07:30",
-        "minutes_until": 8788,
+        "minutes_until": 8772,
         "blackout": false,
         "visible": true
       },
@@ -190,7 +190,7 @@
         "unit": "%",
         "when": "en 7 d 2 h",
         "date_label": "mié 16 dic 07:30",
-        "minutes_until": 10228,
+        "minutes_until": 10212,
         "blackout": false,
         "visible": true
       },
@@ -209,7 +209,7 @@
         "unit": "%",
         "when": "en 8 d 2 h",
         "date_label": "jue 17 dic 07:30",
-        "minutes_until": 11668,
+        "minutes_until": 11652,
         "blackout": false,
         "visible": true
       },
@@ -228,7 +228,7 @@
         "unit": null,
         "when": "en 13 d 3 h",
         "date_label": "mar 22 dic 09:00",
-        "minutes_until": 18958,
+        "minutes_until": 18942,
         "blackout": false,
         "visible": true
       },
@@ -247,7 +247,7 @@
         "unit": "%",
         "when": "en 14 d 1 h",
         "date_label": "mié 23 dic 07:00",
-        "minutes_until": 20278,
+        "minutes_until": 20262,
         "blackout": false,
         "visible": true
       },
@@ -266,7 +266,7 @@
         "unit": "%",
         "when": "en 14 d 2 h",
         "date_label": "mié 23 dic 07:30",
-        "minutes_until": 20308,
+        "minutes_until": 20292,
         "blackout": false,
         "visible": true
       },
@@ -285,7 +285,7 @@
         "unit": "%",
         "when": "en 14 d 2 h",
         "date_label": "mié 23 dic 07:30",
-        "minutes_until": 20308,
+        "minutes_until": 20292,
         "blackout": false,
         "visible": true
       },
@@ -304,7 +304,7 @@
         "unit": "%",
         "when": "en 14 d 2 h",
         "date_label": "mié 23 dic 07:30",
-        "minutes_until": 20308,
+        "minutes_until": 20292,
         "blackout": false,
         "visible": true
       },
@@ -323,7 +323,7 @@
         "unit": "%",
         "when": "en 14 d 2 h",
         "date_label": "mié 23 dic 07:30",
-        "minutes_until": 20308,
+        "minutes_until": 20292,
         "blackout": false,
         "visible": true
       },
@@ -342,7 +342,7 @@
         "unit": null,
         "when": "en 30 d 2 h",
         "date_label": "vie 8 ene 07:30",
-        "minutes_until": 43348,
+        "minutes_until": 43332,
         "blackout": false,
         "visible": true
       },
@@ -361,7 +361,7 @@
         "unit": "%",
         "when": "en 30 d 2 h",
         "date_label": "vie 8 ene 07:30",
-        "minutes_until": 43348,
+        "minutes_until": 43332,
         "blackout": false,
         "visible": true
       }
@@ -380,9 +380,9 @@
         "previous": 3.75,
         "actual": null,
         "unit": "%",
-        "when": "en 3 h 58 min",
+        "when": "en 3 h 42 min",
         "date_label": "mié 9 dic 09:00",
-        "minutes_until": 238,
+        "minutes_until": 222,
         "blackout": true,
         "visible": true
       },
@@ -401,12 +401,12 @@
         "unit": "%",
         "when": "en 7 h",
         "date_label": "mié 9 dic 13:00",
-        "minutes_until": 478,
+        "minutes_until": 462,
         "blackout": true,
         "visible": true
       }
     ],
-    "minutes_to_next": 148,
+    "minutes_to_next": 132,
     "next_event": {
       "name": "Inflación EE.UU. (CPI)",
       "title": "Core Inflation Rate MoM",
@@ -422,7 +422,7 @@
       "unit": "%",
       "when": "en 1 d 2 h",
       "date_label": "jue 10 dic 07:30",
-      "minutes_until": 1588,
+      "minutes_until": 1572,
       "blackout": false,
       "visible": true
     },
@@ -436,14 +436,14 @@
       "confianza": "Blackout macro",
       "filtros": 0,
       "razones": [
-        "Blackout macro: Ventas de viviendas usadas en 238 min, Decisión de tipos FED (FOMC) en 478 min"
+        "Blackout macro: Ventas de viviendas usadas en 222 min, Decisión de tipos FED (FOMC) en 462 min"
       ],
-      "current_price": 48634.7,
+      "current_price": 48578.1,
       "poc_price": 47547.3,
       "adx": 18.13,
-      "funding": 4.2e-05,
-      "open_interest": 951218961.4,
-      "btc_4h_pct": 0.0,
+      "funding": 3.4e-05,
+      "open_interest": 951149159.4,
+      "btc_4h_pct": 0.006856,
       "entry": null,
       "stop_loss": null,
       "take_profit": null,
@@ -460,14 +460,14 @@
       "confianza": "Blackout macro",
       "filtros": 0,
       "razones": [
-        "Blackout macro: Ventas de viviendas usadas en 238 min, Decisión de tipos FED (FOMC) en 478 min"
+        "Blackout macro: Ventas de viviendas usadas en 222 min, Decisión de tipos FED (FOMC) en 462 min"
       ],
-      "current_price": 1448.45,
+      "current_price": 1444.61,
       "poc_price": 1410.21,
       "adx": 12.64,
-      "funding": -3e-06,
-      "open_interest": 557865072.16,
-      "btc_4h_pct": 0.008021,
+      "funding": 5e-05,
+      "open_interest": 557169516.68,
+      "btc_4h_pct": 0.006856,
       "entry": null,
       "stop_loss": null,
       "take_profit": null,
@@ -484,21 +484,21 @@
       "confianza": "Blackout macro",
       "filtros": 0,
       "razones": [
-        "Blackout macro: Ventas de viviendas usadas en 238 min, Decisión de tipos FED (FOMC) en 478 min"
+        "Blackout macro: Ventas de viviendas usadas en 222 min, Decisión de tipos FED (FOMC) en 462 min"
       ],
-      "current_price": 0.08,
-      "poc_price": null,
-      "adx": 18.0,
-      "funding": 0.0,
-      "open_interest": null,
-      "btc_4h_pct": 0.0,
+      "current_price": 0.04734,
+      "poc_price": 0.04908,
+      "adx": 21.17,
+      "funding": -8.6e-05,
+      "open_interest": 910197.32196,
+      "btc_4h_pct": 0.006856,
       "entry": null,
       "stop_loss": null,
       "take_profit": null,
       "rr_ratio": null,
       "riesgo_pct": null,
       "tamaño_usd": null,
-      "is_mock": true,
+      "is_mock": false,
       "cooldown_min": 0
     }
   ],
