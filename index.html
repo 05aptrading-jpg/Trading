@@ -16,7 +16,8 @@
 <script>
   // Portada estable: evita que Telegram/GitHub Pages muestre HTML viejo en cache.
   // Cada apertura carga el dashboard con un parametro unico, sin cache.
-  location.replace("dashboard.html?t=" + Date.now());
+  // Se conserva location.hash por si Telegram inyecta tgWebAppData.
+  location.replace("dashboard.html?t=" + Date.now() + location.hash);
 </script>
 </body>
 </html>
