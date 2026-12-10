@@ -1,5 +1,5 @@
 {
-  "generated_at": 1796896046.345629,
+  "generated_at": 1796897006.45581,
   "analysis_file_age_min": 7.6,
   "macro": {
     "blackout": true,
@@ -17,9 +17,9 @@
         "previous": 0.3,
         "actual": null,
         "unit": "%",
-        "when": "en 3 h 50 min",
+        "when": "en 3 h 34 min",
         "date_label": "jue 10 dic 07:30",
-        "minutes_until": 230,
+        "minutes_until": 214,
         "blackout": true,
         "visible": true
       },
@@ -36,9 +36,9 @@
         "previous": 194,
         "actual": null,
         "unit": null,
-        "when": "en 3 h 50 min",
+        "when": "en 3 h 34 min",
         "date_label": "jue 10 dic 07:30",
-        "minutes_until": 230,
+        "minutes_until": 214,
         "blackout": false,
         "visible": true
       },
@@ -57,7 +57,7 @@
         "unit": null,
         "when": "en 5 d 3 h",
         "date_label": "mar 15 dic 07:15",
-        "minutes_until": 7415,
+        "minutes_until": 7399,
         "blackout": false,
         "visible": true
       },
@@ -76,7 +76,7 @@
         "unit": null,
         "when": "en 5 d 3 h",
         "date_label": "mar 15 dic 07:30",
-        "minutes_until": 7430,
+        "minutes_until": 7414,
         "blackout": false,
         "visible": true
       },
@@ -95,7 +95,7 @@
         "unit": "%",
         "when": "en 5 d 3 h",
         "date_label": "mar 15 dic 07:30",
-        "minutes_until": 7430,
+        "minutes_until": 7414,
         "blackout": false,
         "visible": true
       },
@@ -114,7 +114,7 @@
         "unit": "%",
         "when": "en 6 d 3 h",
         "date_label": "mié 16 dic 07:30",
-        "minutes_until": 8870,
+        "minutes_until": 8854,
         "blackout": false,
         "visible": true
       },
@@ -133,7 +133,7 @@
         "unit": "%",
         "when": "en 6 d 4 h",
         "date_label": "mié 16 dic 08:15",
-        "minutes_until": 8915,
+        "minutes_until": 8899,
         "blackout": false,
         "visible": true
       },
@@ -150,9 +150,9 @@
         "previous": null,
         "actual": null,
         "unit": null,
-        "when": "en 6 d 5 h",
+        "when": "en 6 d 4 h",
         "date_label": "mié 16 dic 08:45",
-        "minutes_until": 8945,
+        "minutes_until": 8929,
         "blackout": false,
         "visible": true
       },
@@ -171,7 +171,7 @@
         "unit": "%",
         "when": "en 6 d 5 h",
         "date_label": "mié 16 dic 09:00",
-        "minutes_until": 8960,
+        "minutes_until": 8944,
         "blackout": false,
         "visible": true
       },
@@ -190,7 +190,7 @@
         "unit": null,
         "when": "en 6 d 5 h",
         "date_label": "mié 16 dic 09:00",
-        "minutes_until": 8960,
+        "minutes_until": 8944,
         "blackout": false,
         "visible": true
       },
@@ -209,7 +209,7 @@
         "unit": "%",
         "when": "en 7 d 3 h",
         "date_label": "jue 17 dic 07:30",
-        "minutes_until": 10310,
+        "minutes_until": 10294,
         "blackout": false,
         "visible": true
       },
@@ -228,7 +228,7 @@
         "unit": null,
         "when": "en 12 d 5 h",
         "date_label": "mar 22 dic 09:00",
-        "minutes_until": 17600,
+        "minutes_until": 17584,
         "blackout": false,
         "visible": true
       },
@@ -247,7 +247,7 @@
         "unit": "%",
         "when": "en 13 d 3 h",
         "date_label": "mié 23 dic 07:00",
-        "minutes_until": 18920,
+        "minutes_until": 18904,
         "blackout": false,
         "visible": true
       },
@@ -266,7 +266,7 @@
         "unit": "%",
         "when": "en 13 d 3 h",
         "date_label": "mié 23 dic 07:30",
-        "minutes_until": 18950,
+        "minutes_until": 18934,
         "blackout": false,
         "visible": true
       },
@@ -285,7 +285,7 @@
         "unit": "%",
         "when": "en 13 d 3 h",
         "date_label": "mié 23 dic 07:30",
-        "minutes_until": 18950,
+        "minutes_until": 18934,
         "blackout": false,
         "visible": true
       },
@@ -304,7 +304,7 @@
         "unit": "%",
         "when": "en 13 d 3 h",
         "date_label": "mié 23 dic 07:30",
-        "minutes_until": 18950,
+        "minutes_until": 18934,
         "blackout": false,
         "visible": true
       },
@@ -323,7 +323,7 @@
         "unit": "%",
         "when": "en 13 d 3 h",
         "date_label": "mié 23 dic 07:30",
-        "minutes_until": 18950,
+        "minutes_until": 18934,
         "blackout": false,
         "visible": true
       },
@@ -342,7 +342,7 @@
         "unit": null,
         "when": "en 29 d 3 h",
         "date_label": "vie 8 ene 07:30",
-        "minutes_until": 41990,
+        "minutes_until": 41974,
         "blackout": false,
         "visible": true
       },
@@ -361,7 +361,7 @@
         "unit": "%",
         "when": "en 29 d 3 h",
         "date_label": "vie 8 ene 07:30",
-        "minutes_until": 41990,
+        "minutes_until": 41974,
         "blackout": false,
         "visible": true
       }
@@ -380,14 +380,14 @@
         "previous": 0.3,
         "actual": null,
         "unit": "%",
-        "when": "en 3 h 50 min",
+        "when": "en 3 h 34 min",
         "date_label": "jue 10 dic 07:30",
-        "minutes_until": 230,
+        "minutes_until": 214,
         "blackout": true,
         "visible": true
       }
     ],
-    "minutes_to_next": 7070,
+    "minutes_to_next": 7054,
     "next_event": {
       "name": "Precios de productor (PPI)",
       "title": "PPI Ex Food Energy and Trade Services MoM",
@@ -403,7 +403,7 @@
       "unit": "%",
       "when": "en 5 d 3 h",
       "date_label": "mar 15 dic 07:30",
-      "minutes_until": 7430,
+      "minutes_until": 7414,
       "blackout": false,
       "visible": true
     },
@@ -417,14 +417,14 @@
       "confianza": "Blackout macro",
       "filtros": 0,
       "razones": [
-        "Blackout macro: Inflación EE.UU. (CPI) en 230 min"
+        "Blackout macro: Inflación EE.UU. (CPI) en 214 min"
       ],
-      "current_price": 47808.2,
+      "current_price": 47718.7,
       "poc_price": 47467.3,
       "adx": 27.32,
-      "funding": 5.6e-05,
-      "open_interest": 1278564274.0,
-      "btc_4h_pct": -0.013397,
+      "funding": 5.5e-05,
+      "open_interest": 1283191982.8,
+      "btc_4h_pct": -0.015244,
       "entry": null,
       "stop_loss": null,
       "take_profit": null,
@@ -441,14 +441,14 @@
       "confianza": "Blackout macro",
       "filtros": 0,
       "razones": [
-        "Blackout macro: Inflación EE.UU. (CPI) en 230 min"
+        "Blackout macro: Inflación EE.UU. (CPI) en 214 min"
       ],
-      "current_price": 1459.78,
+      "current_price": 1459.1,
       "poc_price": 1500.21,
       "adx": 18.47,
       "funding": 0.0001,
-      "open_interest": 678418453.99,
-      "btc_4h_pct": -0.013397,
+      "open_interest": 671981011.51,
+      "btc_4h_pct": -0.015244,
       "entry": null,
       "stop_loss": null,
       "take_profit": null,
@@ -465,36 +465,36 @@
       "confianza": "Blackout macro",
       "filtros": 0,
       "razones": [
-        "Blackout macro: Inflación EE.UU. (CPI) en 230 min"
+        "Blackout macro: Inflación EE.UU. (CPI) en 214 min"
       ],
-      "current_price": 0.04839,
-      "poc_price": 0.04842,
-      "adx": 11.64,
-      "funding": 0.0001,
-      "open_interest": 730136.08846,
-      "btc_4h_pct": -0.013397,
+      "current_price": 0.08,
+      "poc_price": null,
+      "adx": 18.0,
+      "funding": 0.0,
+      "open_interest": null,
+      "btc_4h_pct": 0.0,
       "entry": null,
       "stop_loss": null,
       "take_profit": null,
       "rr_ratio": null,
       "riesgo_pct": null,
       "tamaño_usd": null,
-      "is_mock": false,
+      "is_mock": true,
       "cooldown_min": 0
     }
   ],
   "performance": {
-    "generated_at": 1796895587.439294,
-    "rows": 63,
+    "generated_at": 1796896549.1237414,
+    "rows": 65,
     "symbols": [
       {
         "symbol": "BTCUSDT.P",
         "coin": "BTC",
-        "observations": 21,
+        "observations": 22,
         "first_ts": 1796876670.4076777,
-        "last_ts": 1796895587.4229286,
-        "days": 0.2189469357745515,
-        "market_return": -0.022093220668339963,
+        "last_ts": 1796896549.1088696,
+        "days": 0.2300775600914602,
+        "market_return": -0.02392392453818204,
         "market_mdd": -0.029030887573480935,
         "bot_return": 0.0,
         "bot_mdd": 0.0,
@@ -511,11 +511,11 @@
       {
         "symbol": "ETHUSDT.P",
         "coin": "ETH",
-        "observations": 21,
+        "observations": 22,
         "first_ts": 1796876670.4076777,
-        "last_ts": 1796895587.4229286,
-        "days": 0.2189469357745515,
-        "market_return": -0.014394706636958965,
+        "last_ts": 1796896549.1088696,
+        "days": 0.2300775600914602,
+        "market_return": -0.014853824859901388,
         "market_mdd": -0.021929677041780726,
         "bot_return": 0.0,
         "bot_mdd": 0.0,
