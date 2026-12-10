@@ -1,6 +1,6 @@
 {
-  "generated_at": 1796926732.6405962,
-  "analysis_file_age_min": 0.8,
+  "generated_at": 1796926998.2642639,
+  "analysis_file_age_min": 5.2,
   "macro": {
     "blackout": false,
     "events": [
@@ -543,7 +543,7 @@
       "riesgo_pct": null,
       "tamaño_usd": null,
       "is_mock": false,
-      "cooldown_min": 200
+      "cooldown_min": 196
     },
     {
       "symbol": "ETHUSDT.P",
@@ -663,11 +663,11 @@
       "riesgo_pct": null,
       "tamaño_usd": null,
       "is_mock": false,
-      "cooldown_min": 232
+      "cooldown_min": 228
     }
   ],
   "performance": {
-    "generated_at": 1796926683.7903237,
+    "generated_at": 1796926954.1161313,
     "rows": 156,
     "symbols": [
       {
@@ -685,7 +685,8 @@
         "trades": 1,
         "win_rate": 1.0,
         "avg_trade": 0.0060136860295991745,
-        "profit_factor": Infinity,
+        "profit_factor": null,
+        "profit_factor_infinite": true,
         "forward": {
           "LONG": {},
           "SHORT": {
@@ -713,6 +714,7 @@
         "win_rate": null,
         "avg_trade": null,
         "profit_factor": null,
+        "profit_factor_infinite": false,
         "forward": {
           "LONG": {},
           "SHORT": {}
@@ -734,6 +736,7 @@
         "win_rate": 0.0,
         "avg_trade": -0.004843124868393334,
         "profit_factor": 0.0,
+        "profit_factor_infinite": false,
         "forward": {
           "LONG": {},
           "SHORT": {}
