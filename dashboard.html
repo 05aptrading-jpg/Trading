@@ -140,7 +140,8 @@
   <div>Sistema 100% solo lectura · sin ejecución de órdenes</div>
   <div><a href="./">📊 Dashboard</a> ·
     <a href="#" onclick="location.replace(location.pathname + '?t=' + Date.now()); return false;">↻ recargar</a></div>
-  <div>build 2026-12-09b · Análisis automático, no es asesoramiento financiero.</div>
+  <div>build 2026-12-10a · 4H gatillo · 1D contexto · 1H confirmación ·
+    Análisis automático, no es asesoramiento financiero.</div>
 </div>
 
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
@@ -199,7 +200,8 @@ function renderPerformance(state){
   }
   const rows = syms.map(s => {
     const pf = s.profit_factor;
-    const pfTxt = (pf === null || pf === undefined) ? "—"
+    const pfTxt = s.profit_factor_infinite ? "∞"
+      : (pf === null || pf === undefined) ? "—"
       : (isFinite(pf) ? Number(pf).toFixed(2) : "∞");
     const obs = s.observations || 0;
     return `<tr>
