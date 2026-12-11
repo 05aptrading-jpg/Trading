@@ -99,6 +99,12 @@
   table.perf .coin{font-weight:600; letter-spacing:.3px}
   table.perf .sub{color:#5a6b7c; font-size:9.5px}
   .perf-meta{color:var(--dim); font-size:10.5px; margin-top:8px}
+  .perf-trades{margin-top:10px; border-top:1px solid #182430; padding-top:8px}
+  .perf-trades summary{cursor:pointer; color:var(--dim); font-size:10.5px; list-style:none}
+  .perf-trades summary::-webkit-details-marker{display:none}
+  .perf-trades summary:before{content:"▸ "; color:#4ea1ff}
+  .perf-trades[open] summary:before{content:"▾ "}
+  .perf-trades table.perf{margin-top:8px}
   .legend{font-size:10px; color:#5a6b7c; margin-top:3px}
   .foot{margin-top:16px; color:#5a6b7c; font-size:10.5px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px}
   .err{border-color:#6b1e2c; color:var(--red)}
@@ -198,16 +204,24 @@ function renderPerformance(state){
       `<div class="legend">Se necesitan al menos 2 corridas reales por moneda para calcular rendimiento.</div>`;
     return;
   }
+  const money = (v) => {
+    if (v === null || v === undefined || isNaN(v)) return "—";
+    const n = Number(v);
+    return (n > 0 ? "+$" : n < 0 ? "-$" : "$") + Math.abs(n).toFixed(2);
+  };
   const rows = syms.map(s => {
     const pf = s.profit_factor;
     const pfTxt = s.profit_factor_infinite ? "∞"
       : (pf === null || pf === undefined) ? "—"
       : (isFinite(pf) ? Number(pf).toFixed(2) : "∞");
     const obs = s.observations || 0;
+    const risk = s.risk || {};
+    const pnl = risk.pnl_usd;
     return `<tr>
       <td class="coin">${esc(s.coin || s.symbol)}<div class="sub">${obs} obs</div></td>
       <td class="${retCls(s.market_return)}">${spct(s.market_return)}</td>
       <td class="${retCls(s.bot_return)}">${spct(s.bot_return)}<div class="sub">mdd ${spct(s.bot_mdd)}</div></td>
+      <td class="${retCls(pnl)}">${money(pnl)}<div class="sub">${spct(risk.return_pct)} cuenta</div></td>
       <td>${s.trades ?? 0}</td>
       <td>${s.win_rate == null ? "—" : (s.win_rate * 100).toFixed(1) + "%"}</td>
       <td>${pfTxt}</td>
@@ -215,18 +229,37 @@ function renderPerformance(state){
       <td>${fwd(s, "SHORT")}</td>
     </tr>`;
   }).join("");
+  const trades = syms.flatMap(s => ((s.risk && s.risk.details) || []).map(t => ({...t, coin: s.coin})));
+  const tradeRows = trades.map(t => `<tr>
+      <td class="coin">${esc(t.coin)}</td>
+      <td class="${t.direction === "LONG" ? "up" : "down"}">${esc(t.direction)}</td>
+      <td>${px(t.entry)}</td>
+      <td>${px(t.exit)}</td>
+      <td class="${retCls(t.r_multiple)}">${t.r_multiple == null ? "—" : (Number(t.r_multiple) > 0 ? "+" : "") + Number(t.r_multiple).toFixed(2) + "R"}</td>
+      <td class="${retCls(t.pnl_usd)}">${money(t.pnl_usd)}</td>
+      <td class="sub">${esc(t.reason || "")}</td>
+    </tr>`).join("");
   const first = syms[0];
   const last = syms[syms.length - 1];
+  const rm = perf.risk_model || (syms.find(s => s.risk) || {}).risk || {};
+  const rmTxt = `$${Number(rm.balance ?? 20).toFixed(2)} por moneda · riesgo ${Number(rm.risk_percent ?? 50).toFixed(0)}% · objetivo ${Number(rm.rr_target ?? 3).toFixed(0)}R`;
   el.innerHTML = `<div class="perf-wrap"><table class="perf">
       <thead><tr>
-        <th>Moneda</th><th>Mercado</th><th>Bot</th><th>Trades</th>
+        <th>Moneda</th><th>Mercado</th><th>Bot</th><th>PnL</th><th>Trades</th>
         <th>Acierto</th><th>PF</th><th>LONG 1h</th><th>SHORT 1h</th>
       </tr></thead>
       <tbody>${rows}</tbody>
     </table></div>
     <div class="perf-meta">${fmtTs(first.first_ts)} → ${fmtTs(last.last_ts)} ·
       ${syms.length} moneda(s) · ${perf.rows || 0} filas reales</div>
-    <div class="legend">Bot = seguir LONG/SHORT y quedar fuera en ESPERAR. Sin comisiones, funding ni apalancamiento.
+    ${tradeRows ? `<details class="perf-trades">
+      <summary>Ver operaciones y PnL (${rmTxt})</summary>
+      <div class="perf-wrap"><table class="perf">
+        <thead><tr><th>Moneda</th><th>Dir</th><th>Entrada</th><th>Salida</th><th>R</th><th>PnL</th><th>Salida por</th></tr></thead>
+        <tbody>${tradeRows}</tbody>
+      </table></div>
+    </details>` : ""}
+    <div class="legend">Bot = seguir LONG/SHORT y quedar fuera en ESPERAR (1x). PnL = cuenta de ${rmTxt}, con el stop guardado al entrar; el saldo se compone operación a operación. El objetivo 3R es referencia y no se asume alcanzado. Sin comisiones, funding ni apalancamiento explícito.
       LONG/SHORT 1h = retorno medio 1 h tras la señal (acierto entre paréntesis).</div>`;
 }
 function tfRow(p){
@@ -276,8 +309,9 @@ function render(state){
         <div class="row"><span>Stop</span><b class="down">$${px(p.stop_loss)}</b></div>
         <div class="row"><span>Target</span><b class="up">$${px(p.take_profit)}</b></div>
         <div class="row"><span>R:R</span><b>${p.rr_ratio != null ? Number(p.rr_ratio).toFixed(2) : "—"}</b></div>
-        <div class="row"><span>Riesgo</span><b>${p.riesgo_pct != null ? Number(p.riesgo_pct).toFixed(2) + "%" : "—"}</b></div>
-        <div class="row"><span>Tamaño</span><b>${p.tamaño_usd != null ? "$" + Number(p.tamaño_usd).toLocaleString("en-US", {maximumFractionDigits:0}) : "—"}</b></div>
+        <div class="row"><span>Riesgo cuenta</span><b>${p.riesgo_pct != null ? Number(p.riesgo_pct).toFixed(2) + "%" : "—"}</b></div>
+        <div class="row"><span>Stop %</span><b>${p.stop_pct != null ? Number(p.stop_pct).toFixed(2) + "%" : "—"}</b></div>
+        <div class="row"><span>Tamaño nocional</span><b>${p.tamaño_usd != null ? "$" + Number(p.tamaño_usd).toLocaleString("en-US", {maximumFractionDigits:0}) : "—"}</b></div>
       </div>` : "";
 
     const reasons = (p.razones || []).slice(0, 5)
