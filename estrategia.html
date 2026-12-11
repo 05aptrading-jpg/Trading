@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estrategia Crypto Hedge Agent — Trading Latino estricto</title>
+<style>
+:root{--ink:#1b2430;--muted:#5b6675;--line:#d9e0e8;--accent:#0b6bcb;--accent2:#0a4f95;
+--warn-bg:#fff7e6;--warn-line:#d98b00;--code-bg:#f2f5f8;--pre-bg:#101a24;--pre-ink:#dce8f5}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#e9edf2;color:var(--ink);
+font:10.6pt/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.page{max-width:1040px;margin:28px auto;background:#fff;padding:44px 54px 60px;
+box-shadow:0 10px 40px rgba(16,32,52,.12);border-radius:10px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+h1{font-size:25pt;line-height:1.18;margin:0 0 10px;letter-spacing:-.4px}
+h2{font-size:15.5pt;margin:30px 0 10px;padding-bottom:5px;border-bottom:2px solid var(--line);
+color:var(--accent2);page-break-after:avoid}
+h3{font-size:12.2pt;margin:20px 0 7px;color:#243447;page-break-after:avoid}
+h4{font-size:11pt;margin:16px 0 6px}
+p{margin:8px 0}
+ul,ol{margin:8px 0 10px 22px;padding:0}
+li{margin:4px 0}
+strong{font-weight:650}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+font-size:9.1pt;background:var(--code-bg);border:1px solid #e3e9f0;border-radius:4px;padding:1px 4px}
+pre{background:var(--pre-bg);color:var(--pre-ink);padding:13px 15px;border-radius:8px;overflow:auto;
+font-size:8.9pt;line-height:1.42;page-break-inside:avoid;margin:12px 0}
+pre code{background:none;border:0;color:inherit;padding:0;font-size:inherit}
+blockquote{margin:14px 0;padding:11px 15px;background:var(--warn-bg);border-left:4px solid var(--warn-line);
+border-radius:0 6px 6px 0;color:#4a3a1c;page-break-inside:avoid}
+blockquote p{margin:0}
+hr{border:0;border-top:1px solid var(--line);margin:24px 0}
+.table-wrap{overflow-x:auto;margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:8.9pt;line-height:1.38;page-break-inside:avoid}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top}
+th{background:#edf3f9;color:#1d2b3a;font-weight:650;text-align:left}
+tbody tr:nth-child(even){background:#fafbfd}
+.cover{border-bottom:3px solid var(--accent);padding-bottom:22px;margin-bottom:8px}
+.kicker{font-size:9pt;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:8px}
+.subtitle{font-size:11.4pt;color:var(--muted);margin:0 0 14px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:9pt;color:var(--muted);margin-top:12px}
+.meta b{color:var(--ink);font-weight:600}
+.toc{background:#f6f9fc;border:1px solid var(--line);border-radius:8px;padding:14px 20px;margin:22px 0 8px}
+.toc h2{border:0;margin:0 0 8px;font-size:12pt;color:var(--ink);padding:0}
+.toc ol{margin:0 0 0 20px;columns:2;column-gap:34px;font-size:9.2pt}
+.toc li{margin:3px 0;break-inside:avoid}
+.toolbar{max-width:1040px;margin:18px auto -8px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:9.5pt}
+.toolbar a{background:#0b6bcb;color:#fff;padding:7px 12px;border-radius:6px;font-weight:600}
+.toolbar a.alt{background:#fff;color:#0b6bcb;border:1px solid #b9cde2}
+.toolbar a:hover{text-decoration:none;opacity:.92}
+.small{font-size:8.6pt;color:var(--muted)}
+@media print{
+  @page{size:A4;margin:15mm 13mm 16mm}
+  body{background:#fff;font-size:10pt}
+  .page{max-width:none;margin:0;padding:0;box-shadow:none;border-radius:0}
+  .toolbar,.no-print{display:none!important}
+  .cover{page-break-after:always;border-bottom:0;min-height:240mm;display:flex;flex-direction:column;justify-content:center}
+  .toc{page-break-after:always;background:#fff}
+  .toc ol{columns:1}
+  a{color:var(--ink)}
+  h2,h3{break-after:avoid}
+  table{font-size:8.4pt}
+  pre{font-size:8.2pt}
+}
+@media (max-width:720px){
+  .page{padding:26px 18px;margin:0;border-radius:0}
+  .toc ol{columns:1}
+  .toolbar{margin:12px 14px -6px}
+}
+</style>
+</head>
+<body>
+<div class="toolbar no-print">
+  <a href="estrategia.pdf">⬇ Descargar PDF</a>
+  <a class="alt" href="estrategia.md">⬇ Markdown</a>
+  <a class="alt" href="./">← Dashboard</a>
+</div>
+<main class="page">
+<header class="cover">
+  <div class="kicker">Documento técnico · solo lectura</div>
+  <h1>Estrategia Crypto Hedge Agent<br>Trading Latino estricto</h1>
+  <p class="subtitle">Metodología, 7 filtros, gestión de riesgo, parámetros, reglas de la demo y puntos de revisión.</p>
+  <div class="meta">
+    <span><b>Generado:</b> 11 dic 2026</span>
+    <span><b>Build:</b> 2026-12-11f</span>
+    <span><b>Modo:</b> demo paper trading</span>
+    <span><b>Activos:</b> BTC · ETH · HBAR</span>
+  </div>
+</header>
+<blockquote><strong>Aviso:</strong> este sistema es de análisis, visualización y simulación. <strong>No ejecuta órdenes reales</strong>, no retira fondos y no constituye asesoramiento financiero. Las cifras de la demo son simuladas y no representan resultados de una cuenta real.</blockquote>
+<nav class="toc"><h2>Contenido</h2><ol>
+<li><a href="#1-resumen-ejecutivo">Resumen ejecutivo</a></li>
+<li><a href="#2-activos-y-temporalidades">Activos y temporalidades</a></li>
+<li><a href="#3-flujo-de-decision">Flujo de decisión</a></li>
+<li><a href="#4-datos-de-mercado">Datos de mercado</a></li>
+<li><a href="#5-indicadores-y-formulas">Indicadores y fórmulas</a></li>
+<li><a href="#6-los-7-filtros">Los 7 filtros</a></li>
+<li><a href="#7-sesgo-confianza-y-veredicto">Sesgo, confianza y veredicto</a></li>
+<li><a href="#8-plan-de-trade-entrada-stop-y-objetivo">Plan de trade: entrada, stop y objetivo</a></li>
+<li><a href="#9-riskguard-y-dimensionamiento">RiskGuard y dimensionamiento</a></li>
+<li><a href="#10-calendario-macro-y-blackout">Calendario macro y blackout</a></li>
+<li><a href="#11-notificaciones-de-telegram">Notificaciones de Telegram</a></li>
+<li><a href="#12-historial-y-rendimiento">Historial y rendimiento</a></li>
+<li><a href="#13-demo-paper-trading">Demo paper trading</a></li>
+<li><a href="#14-cadencia-y-latencias">Cadencia y latencias</a></li>
+<li><a href="#15-parametros-vigentes">Parámetros vigentes</a></li>
+<li><a href="#16-checklist-de-una-senal-operable">Checklist de una señal operable</a></li>
+<li><a href="#17-hallazgos-y-puntos-a-revisar">Hallazgos y puntos a revisar</a></li>
+<li><a href="#18-ejemplo-numerico-completo">Ejemplo numérico completo</a></li>
+<li><a href="#19-glosario">Glosario</a></li>
+<li><a href="#20-archivos-de-referencia">Archivos de referencia</a></li>
+<li><a href="#21-conclusion">Conclusión</a></li>
+</ol></nav>
+<h2 id="1-resumen-ejecutivo">1. Resumen ejecutivo</h2>
+<p>El sistema analiza tres contratos perpetuos de BingX (<code>BTCUSDT.P</code>, <code>ETHUSDT.P</code>, <code>HBARUSDT.P</code>) con la metodología de <strong>Trading Latino</strong>: EMA 10/55, Squeeze Momentum de LazyBear, ADX(14) con punto clave 23, Perfil de Volumen (VPVR/POC) y una validación de <strong>7 filtros</strong>.</p>
+<p>La señal se calcula sobre <strong>velas 4H cerradas</strong>. El 1D se usa solo como <strong>contexto mayor</strong> (F7) y el 1H se recopila como contexto informativo, pero <strong>no participa en el veredicto</strong>. No se usa marco semanal.</p>
+<p>Una señal direccional requiere dos condiciones simultáneas:</p>
+<ol><li><strong>Al menos 5 de los 7 filtros</strong> a favor.</li><li>Que el <strong>sesgo</strong> sea alcista o bajista, lo que exige que el momentum (F1) y las EMAs (F3) coincidan.</li></ol>
+<p>Si se cumple, el sistema calcula entrada, stop, take profit 2R, tamaño y riesgo con <code>risk_guard.py</code>. Todo es <strong>solo lectura</strong>: no hay <code>create_order</code> ni endpoints de trading.</p>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>Qué hace</th>
+<th>Qué no hace</th>
+</tr></thead><tbody>
+<tr>
+<td>Descarga velas y calcula indicadores</td>
+<td>No envía órdenes reales</td>
+</tr>
+<tr>
+<td>Aplica los 7 filtros y genera LONG/SHORT/ESPERAR</td>
+<td>No usa margen real ni claves para operar</td>
+</tr>
+<tr>
+<td>Dimensiona con margen 50%, 3x y R:R 2</td>
+<td>No garantiza ejecución al precio de la señal</td>
+</tr>
+<tr>
+<td>Publica dashboard local y GitHub Pages</td>
+<td>No es asesoramiento financiero</td>
+</tr>
+<tr>
+<td>Simula una cuenta demo de $20</td>
+<td>No incluye comisiones, funding ni slippage realista</td>
+</tr>
+</tbody></table></div>
+<h2 id="2-activos-y-temporalidades">2. Activos y temporalidades</h2>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>Elemento</th>
+<th>Valor</th>
+</tr></thead><tbody>
+<tr>
+<td>Activos</td>
+<td><code>BTCUSDT.P</code>, <code>ETHUSDT.P</code>, <code>HBARUSDT.P</code></td>
+</tr>
+<tr>
+<td>Exchange</td>
+<td>BingX</td>
+</tr>
+<tr>
+<td>Temporalidad gatillo</td>
+<td><strong>4H</strong> (velas cerradas)</td>
+</tr>
+<tr>
+<td>Temporalidad de contexto</td>
+<td><strong>1D</strong> (solo F7)</td>
+</tr>
+<tr>
+<td>Temporalidad informativa</td>
+<td><strong>1H</strong> (se muestra, no decide)</td>
+</tr>
+<tr>
+<td>Semanal</td>
+<td><strong>No se usa</strong></td>
+</tr>
+<tr>
+<td>Mínimo de velas</td>
+<td>60 por temporalidad</td>
+</tr>
+<tr>
+<td>Límites de descarga</td>
+<td>4H: 300 · 1D: 230 · 1H: 200</td>
+</tr>
+</tbody></table></div>
+<p>La vela en curso se descarta: los indicadores solo usan velas cerradas. Esto evita señales que cambian intradía y hace que la señal sea estable durante la vela 4H.</p>
+<h2 id="3-flujo-de-decision">3. Flujo de decisión</h2>
+<pre><code class="language-text">BingX / ccxt
+  ├── 4H cerrado ──► EMA10/55, Squeeze, ADX14, VPVR/POC ──► F1..F6
+  ├── 1D cerrado ──► tendencia EMA ───────────────────────► F7 (contexto)
+  ├── 1H cerrado ──► tendencia EMA ───────────────────────► informativo
+  └── BTC 4H/1D ──► dirección dominante ──────────────────► F7 (confluencia)
+                                │
+                                ▼
+                   7 filtros + sesgo + confianza
+                                │
+                                ▼
+             ¿≥5/7 y F1/F3 alineados? ──no──► ESPERAR
+                                │sí
+                                ▼
+                    LONG / SHORT + plan SL/TP 2R
+                                │
+                                ▼
+             RiskGuard: R:R ≥2, margen 50%, 3x
+                                │
+                                ▼
+        estado + dashboard + Telegram (cooldown 4 h)
+                                │
+                                ▼
+             historial SQLite + rendimiento + demo paper</code></pre>
+<h2 id="4-datos-de-mercado">4. Datos de mercado</h2>
+<ul><li><strong>Velas:</strong> se obtienen con <code>ccxt.bingx()</code> y se recortan a velas cerradas con <code>_closed_candles()</code>.</li><li><strong>Funding y Open Interest:</strong> se consultan por endpoints públicos de BingX. Se muestran en el estado, pero <strong>no puntúan ni filtran</strong>.</li><li><strong>Contexto BTC:</strong> se calcula en 4H y 1D con caché de 5 minutos. La dirección dominante es la tendencia 1D; si el 1D está en rango, se usa la 4H.</li><li><strong>Fallback mock:</strong> si la API falla, el sistema genera datos mock y marca <code>is_mock = true</code>. La demo <strong>ignora</strong> los pares mock y el historial los excluye por defecto.</li><li><strong>Datos reales vs mock:</strong> una corrida con mock puede seguir mostrando un veredicto, pero no debe interpretarse como señal operable.</li></ul>
+<h2 id="5-indicadores-y-formulas">5. Indicadores y fórmulas</h2>
+<h3 id="5-1-ema-10-y-ema-55">5.1 EMA 10 y EMA 55</h3>
+<p>Media exponencial con semilla de media simple:</p>
+<pre><code class="language-text">k = 2 / (n + 1)
+EMA_n = precio × k + EMA_anterior × (1 − k)</code></pre>
+<p>La tendencia se etiqueta solo con alineación estricta:</p>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>Condición</th>
+<th>Etiqueta</th>
+</tr></thead><tbody>
+<tr>
+<td>Precio &gt; EMA10 &gt; EMA55</td>
+<td><code>alcista</code></td>
+</tr>
+<tr>
+<td>Precio &lt; EMA10 &lt; EMA55</td>
+<td><code>bajista</code></td>
+</tr>
+<tr>
+<td>Cualquier otra combinación</td>
+<td><code>rango</code></td>
+</tr>
+</tbody></table></div>
+<h3 id="5-2-squeeze-momentum-estilo-lazybear">5.2 Squeeze Momentum (estilo LazyBear)</h3>
+<p>Parámetros: longitud 20, Bollinger 2.0σ, Keltner 1.5 × ATR(20).</p>
+<pre><code class="language-text">basis   = SMA(close, 20)
+BB      = basis ± 2.0 × desviación_estándar(close, 20)
+KC      = basis ± 1.5 × ATR(20)
+squeeze = (BB_inferior &gt; KC_inferior) y (BB_superior &lt; KC_superior)
+delta   = close − promedio(mitad_rango(20), SMA(high+low)/2, 20)
+momentum = regresión_lineal(delta, 20) evaluada al final
+momentum_pct = momentum / precio × 100</code></pre>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>Momentum</th>
+<th>Color</th>
+<th>Sesgo</th>
+</tr></thead><tbody>
+<tr>
+<td>&gt; 0 y sube</td>
+<td>verde claro</td>
+<td>alcista</td>
+</tr>
+<tr>
+<td>&gt; 0 y baja</td>
+<td>verde oscuro</td>
+<td>alcista</td>
+</tr>
+<tr>
+<td>&lt; 0 y baja</td>
+<td>rojo oscuro</td>
+<td>bajista</td>
+</tr>
+<tr>
+<td>&lt; 0 y sube</td>
+<td>rojo claro</td>
+<td>bajista</td>
+</tr>
+<tr>
+<td>= 0</td>
+<td>neutral</td>
+<td>neutral</td>
+</tr>
+</tbody></table></div>
+<h3 id="5-3-adx-14-de-wilder">5.3 ADX(14) de Wilder</h3>
+<p>Se calcula con suavizado de Wilder, igual que TradingView: +DI, −DI, DX y ADX como media de Wilder del DX.</p>
+<pre><code class="language-text">ADX = media_Wilder(DX, 14)
+pendiente = ascendente si ADX &gt; ADX_prev + 0.1
+            descendente si ADX &lt; ADX_prev − 0.1
+            estacionario en otro caso</code></pre>
+<p>El punto clave es <strong>23</strong>: por debajo se considera que no hay fuerza de tendencia suficiente.</p>
+<h3 id="5-4-vpvr-poc">5.4 VPVR / POC</h3>
+<p>Perfil de volumen simplificado sobre las últimas <strong>50 velas</strong> y <strong>30 bins</strong>:</p>
+<ul><li>Se usan precios de cierre y volumen.</li><li>El rango se divide en 30 bins; el paso se redondea a una cifra significativa.</li><li>El <strong>POC</strong> es el bin con mayor volumen acumulado.</li><li>En 4H, 50 velas equivalen a unos <strong>8,3 días</strong> de historial.</li></ul>
+<h2 id="6-los-7-filtros">6. Los 7 filtros</h2>
+<p>Todos los filtros se evalúan sobre <strong>4H cerrado</strong>, salvo F7, que usa 4H + 1D + BTC.</p>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>Filtro</th>
+<th>Regla exacta</th>
+<th>Pasa cuando</th>
+<th>Marco</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>F1</strong></td>
+<td>Dirección del Squeeze Momentum</td>
+<td><code>bias</code> es <code>alcista</code> o <code>bajista</code></td>
+<td>4H</td>
+</tr>
+<tr>
+<td><strong>F2</strong></td>
+<td>ADX contra el punto clave 23</td>
+<td><code>ADX &gt; 23</code> y pendiente <code>ascendente</code> o <code>descendente</code></td>
+<td>4H</td>
+</tr>
+<tr>
+<td><strong>F3</strong></td>
+<td>Alineación EMA 10/55</td>
+<td>Precio &gt; EMA10 &gt; EMA55, o Precio &lt; EMA10 &lt; EMA55</td>
+<td>4H</td>
+</tr>
+<tr>
+<td><strong>F4</strong></td>
+<td>Cercanía al POC</td>
+<td>Distancia al POC <strong>≤ 1,0 %</strong></td>
+<td>4H</td>
+</tr>
+<tr>
+<td><strong>F5</strong></td>
+<td>Squeeze activo + momentum</td>
+<td>Squeeze activo y <code>abs(momentum_pct) &gt; 0,15 %</code>, o <code>abs(momentum_pct) &gt; 0,5 %</code></td>
+<td>4H</td>
+</tr>
+<tr>
+<td><strong>F6</strong></td>
+<td>Desarrollo de la vela</td>
+<td>Squeeze activo y <code>abs(momentum_pct) &lt; 1,0 %</code>, o squeeze resuelto con <code>bias ≠ neutral</code></td>
+<td>4H</td>
+</tr>
+<tr>
+<td><strong>F7</strong></td>
+<td>Confluencia multi-temporal</td>
+<td>4H con dirección y <strong>sin choque</strong> contra 1D ni contra la dirección dominante de BTC</td>
+<td>4H + 1D + BTC</td>
+</tr>
+</tbody></table></div>
+<h3 id="lectura-de-los-filtros">Lectura de los filtros</h3>
+<ul><li><strong>F1 no es una orden:</strong> solo mide la dirección del momentum. Puede ser alcista con precio aún en rango.</li><li><strong>F2 acepta pendiente descendente</strong> como “fuerza confirmada”. Es una decisión de implementación que conviene revisar: un ADX alto pero cayendo puede indicar agotamiento, no fortaleza.</li><li><strong>F3 es la estructura:</strong> exige alineación completa; no basta que el precio esté por encima de una EMA.</li><li><strong>F4 es proximidad al valor:</strong> no indica dirección, solo que el precio está cerca de una zona de volumen relevante.</li><li><strong>F5 y F6 están correlacionados</strong> con F1: los tres usan el mismo Squeeze. Esto puede sobreponderar el momentum en la cuenta de 7.</li><li><strong>F6 “resuelto”</strong> pasa con cualquier <code>bias</code> no neutral, aunque el squeeze se haya resuelto en contra de la tendencia EMA.</li><li><strong>F7 es “no conflicto”</strong>, no una alineación triple estricta. Si el 1D está en <code>rango</code>, F7 puede pasar con tal de que BTC no vaya en contra de la 4H.</li></ul>
+<h2 id="7-sesgo-confianza-y-veredicto">7. Sesgo, confianza y veredicto</h2>
+<h3 id="7-1-sesgo">7.1 Sesgo</h3>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>Condición</th>
+<th>Sesgo</th>
+</tr></thead><tbody>
+<tr>
+<td>F1 alcista <strong>y</strong> F3 alcista</td>
+<td><code>ALCISTA</code></td>
+</tr>
+<tr>
+<td>F1 bajista <strong>y</strong> F3 bajista</td>
+<td><code>BAJISTA</code></td>
+</tr>
+<tr>
+<td>Cualquier otra combinación</td>
+<td><code>RANGO</code></td>
+</tr>
+</tbody></table></div>
+<p>Consecuencia importante: <strong>una señal necesita F1 y F3 a favor</strong>. Aunque se alcancen 6/7 filtros, si el momentum y las EMAs discrepan, el veredicto es <code>ESPERAR</code>.</p>
+<h3 id="7-2-confianza">7.2 Confianza</h3>
+<div class="table-wrap"><table>
+<thead><tr>
+<th style="text-align:right">Filtros</th>
+<th>Sesgo direccional</th>
+<th>Etiqueta</th>
+</tr></thead><tbody>
+<tr>
+<td style="text-align:right">6–7</td>
+<td>ALCISTA o BAJISTA</td>
+<td><code>Alto (6-7/7)</code></td>
+</tr>
+<tr>
+<td style="text-align:right">5</td>
+<td>ALCISTA o BAJISTA</td>
+<td><code>Medio (5/7)</code></td>
+</tr>
+<tr>
+<td style="text-align:right">≤ 4</td>
+<td>ALCISTA o BAJISTA</td>
+<td><code>Bajo</code></td>
+</tr>
+<tr>
+<td style="text-align:right">&lt; 5</td>
+<td>RANGO</td>
+<td><code>Nulo</code></td>
+</tr>
+<tr>
+<td style="text-align:right">≥ 5</td>
+<td>RANGO</td>
+<td><code>Bajo (señal mixta)</code></td>
+</tr>
+</tbody></table></div>
+<h3 id="7-3-veredicto">7.3 Veredicto</h3>
+<pre><code class="language-text">si blackout_macro:
+    NO OPERAR
+sino si filtros ≥ 5 y sesgo == ALCISTA:
+    LONG
+sino si filtros ≥ 5 y sesgo == BAJISTA:
+    SHORT
+sino:
+    ESPERAR</code></pre>
+<p><code>NO OPERAR</code> se usa solo durante el blackout macro. Para las métricas históricas se normaliza a <code>ESPERAR</code>, de modo que el precio sigue contando pero no se simula una entrada.</p>
+<h2 id="8-plan-de-trade-entrada-stop-y-objetivo">8. Plan de trade: entrada, stop y objetivo</h2>
+<p>La entrada propuesta es el <strong>cierre de la vela 4H</strong> usado en el análisis. El stop es estructural y el objetivo se calcula a <strong>2R</strong>.</p>
+<h3 id="long">LONG</h3>
+<pre><code class="language-text">SL = min(POC, EMA55)          si ambos existen
+SL = precio × 0.97            si faltan datos
+riesgo = max(precio − SL, precio × 0.01)
+TP = precio + 2 × riesgo
+TP1 = (precio + TP) / 2</code></pre>
+<h3 id="short">SHORT</h3>
+<pre><code class="language-text">SL = max(POC, EMA55)          si ambos existen
+SL = precio × 1.03            si faltan datos
+riesgo = max(SL − precio, precio × 0.01)
+TP = precio − 2 × riesgo
+TP1 = (precio + TP) / 2</code></pre>
+<p>Notas:</p>
+<ul><li>El stop nunca queda a menos del <strong>1 %</strong> del precio; es un mínimo de distancia, no un máximo.</li><li>El stop puede quedar lejos si el POC o la EMA55 están distantes. En la práctica se han visto stops del <strong>5,88 %</strong> al <strong>6,93 %</strong>.</li><li><strong>TP1 es el punto medio (1R)</strong> y <strong>TP2 es 2R</strong>. RiskGuard valida el R:R contra TP2; TP1 es informativo.</li><li>Si el precio ya superó el stop antes de abrir la demo, la entrada se descarta.</li></ul>
+<h2 id="9-riskguard-y-dimensionamiento">9. RiskGuard y dimensionamiento</h2>
+<h3 id="9-1-parametros">9.1 Parámetros</h3>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>Parámetro</th>
+<th style="text-align:right">Valor actual</th>
+<th>Significado real</th>
+</tr></thead><tbody>
+<tr>
+<td><code>ACCOUNT_BALANCE</code></td>
+<td style="text-align:right">20</td>
+<td>Balance de referencia</td>
+</tr>
+<tr>
+<td><code>MAX_RISK_PERCENT</code></td>
+<td style="text-align:right">50</td>
+<td><strong>Margen</strong> por operación, no riesgo máximo</td>
+</tr>
+<tr>
+<td><code>LEVERAGE</code></td>
+<td style="text-align:right">3</td>
+<td>Apalancamiento</td>
+</tr>
+<tr>
+<td><code>MIN_RR_RATIO</code></td>
+<td style="text-align:right">2.0</td>
+<td>R:R mínimo</td>
+</tr>
+<tr>
+<td><code>MAX_CONCURRENT_SIGNALS</code></td>
+<td style="text-align:right">2</td>
+<td>Declarado, <strong>no aplicado</strong> por el código</td>
+</tr>
+<tr>
+<td><code>TRADING_PAIRS</code></td>
+<td style="text-align:right">3 pares</td>
+<td>Declarado, <strong>no aplicado</strong>; los pares están fijos en <code>main.py</code></td>
+</tr>
+<tr>
+<td><code>SIGNAL_COOLDOWN_HOURS</code></td>
+<td style="text-align:right">4</td>
+<td>Declarado, <strong>no aplicado</strong>; el cooldown está fijo en 4 h</td>
+</tr>
+</tbody></table></div>
+<h3 id="9-2-formulas">9.2 Fórmulas</h3>
+<pre><code class="language-text">margen_usd   = balance × 50 %
+nocional_usd = margen_usd × 3
+cantidad     = nocional_usd / entrada
+stop_pct     = |entrada − stop| / entrada × 100
+riesgo_usd   = nocional_usd × stop_pct / 100
+riesgo_pct   = riesgo_usd / balance × 100
+liquidación  ≈ entrada × (1 − 1/3) para LONG
+             ≈ entrada × (1 + 1/3) para SHORT</code></pre>
+<p>El nombre <code>MAX_RISK_PERCENT</code> es engañoso: <strong>50 % es el margen</strong>, no el riesgo. El riesgo real depende de la distancia al stop y con 3x es aproximadamente <code>1,5 × stop_pct</code>.</p>
+<h3 id="9-3-ejemplo-con-20">9.3 Ejemplo con $20</h3>
+<div class="table-wrap"><table>
+<thead><tr>
+<th style="text-align:right">Stop</th>
+<th style="text-align:right">Margen</th>
+<th style="text-align:right">Nocional</th>
+<th style="text-align:right">Riesgo al stop</th>
+<th style="text-align:right">% de la cuenta</th>
+</tr></thead><tbody>
+<tr>
+<td style="text-align:right">2,00 %</td>
+<td style="text-align:right">$10,00</td>
+<td style="text-align:right">$30,00</td>
+<td style="text-align:right">$0,60</td>
+<td style="text-align:right">3,00 %</td>
+</tr>
+<tr>
+<td style="text-align:right">5,88 %</td>
+<td style="text-align:right">$10,00</td>
+<td style="text-align:right">$30,00</td>
+<td style="text-align:right">$1,76</td>
+<td style="text-align:right">8,82 %</td>
+</tr>
+<tr>
+<td style="text-align:right">6,93 %</td>
+<td style="text-align:right">$10,00</td>
+<td style="text-align:right">$30,00</td>
+<td style="text-align:right">$2,08</td>
+<td style="text-align:right">10,40 %</td>
+</tr>
+<tr>
+<td style="text-align:right">10,00 %</td>
+<td style="text-align:right">$10,00</td>
+<td style="text-align:right">$30,00</td>
+<td style="text-align:right">$3,00</td>
+<td style="text-align:right">15,00 %</td>
+</tr>
+</tbody></table></div>
+<h3 id="9-4-dos-posiciones-simultaneas">9.4 Dos posiciones simultáneas</h3>
+<p>La demo permite hasta <strong>2 posiciones</strong>. Cada una calcula su margen como 50 % del balance, limitado por el margen disponible. Con $20:</p>
+<ul><li>Primera posición: margen $10, nocional $30.</li><li>Segunda posición: margen $10, nocional $30.</li><li>Total: <strong>margen $20 (100 % del balance)</strong>, <strong>nocional $60 (3x el balance)</strong>.</li><li>Si ambas pierden en el stop con stops del 6,93 %: <strong>riesgo combinado ≈ $4,16 (20,8 % de la cuenta)</strong>.</li></ul>
+<p>No existe un límite de riesgo combinado ni una correlación entre activos. <code>MAX_CONCURRENT_SIGNALS=2</code> no se aplica en el código; el límite real de la demo es <code>DEMO_MAX_POSITIONS=2</code>.</p>
+<h3 id="9-5-que-bloquea-riskguard">9.5 Qué bloquea RiskGuard</h3>
+<ul><li>Falta entrada o stop.</li><li>Stop igual a la entrada.</li><li>Stop en el lado incorrecto para LONG/SHORT.</li><li>R:R calculado contra TP2 inferior a 2.</li><li>Precios no positivos o niveles incoherentes.</li></ul>
+<p>RiskGuard <strong>no</strong> comprueba exposición simultánea, margen disponible, correlación ni liquidez. La demo sí limita el margen disponible y el número de posiciones.</p>
+<h2 id="10-calendario-macro-y-blackout">10. Calendario macro y blackout</h2>
+<p>Fuente principal: calendario de EE.UU. de TradingView. Respaldo: ForexFactory (solo USD). Caché de 30 minutos; si falla la red, se usa caché vencida o una lista de eventos conocidos sin fecha.</p>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>Nivel</th>
+<th style="text-align:right">Ventana antes</th>
+<th style="text-align:right">Ventana después</th>
+<th style="text-align:right">Horizonte</th>
+<th>Bloquea</th>
+</tr></thead><tbody>
+<tr>
+<td>Crítico</td>
+<td style="text-align:right">24 h</td>
+<td style="text-align:right">4 h</td>
+<td style="text-align:right">30 días</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td>Alto</td>
+<td style="text-align:right">6 h</td>
+<td style="text-align:right">2 h</td>
+<td style="text-align:right">14 días</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td>Medio</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">7 días</td>
+<td>No</td>
+</tr>
+</tbody></table></div>
+<p>Ejemplos de eventos críticos: NFP, decisión de tipos FED/FOMC, CPI, PCE, PIB y tasa de desempleo. Altos: PPI, ventas minoristas, ADP, JOLTS, confianza del consumidor, bienes duraderos, vivienda e ISM.</p>
+<p>Durante un blackout activo:</p>
+<ul><li>El análisis devuelve <strong><code>NO OPERAR</code></strong> antes de calcular los filtros.</li><li>No se generan señales nuevas ni notificaciones.</li><li>En la demo, una posición abierta se cierra porque cualquier veredicto distinto a su dirección se interpreta como salida. <strong>Esto es un punto a revisar:</strong> un blackout podría solo bloquear entradas nuevas, no forzar el cierre.</li></ul>
+<h2 id="11-notificaciones-de-telegram">11. Notificaciones de Telegram</h2>
+<ul><li>Solo se envían con <code>main.py --notify</code>.</li><li>Se notifican únicamente <code>LONG</code> y <code>SHORT</code>.</li><li>Cooldown por símbolo: <strong>4 horas</strong> (fijo en <code>main.py</code>, no leído de <code>SIGNAL_COOLDOWN_HOURS</code>).</li><li>El cooldown solo evita <strong>repetir la notificación</strong>; no impide que el análisis genere la señal ni que la demo abra una posición.</li><li>El mensaje incluye entrada, stop, TP, R:R, margen, nocional, apalancamiento, distancia al stop, riesgo en USD y %, filtros y razones.</li><li><strong>No hay notificación de cierre</strong> de la demo; el monitor solo escribe en el journal.</li></ul>
+<h2 id="12-historial-y-rendimiento">12. Historial y rendimiento</h2>
+<h3 id="12-1-registro">12.1 Registro</h3>
+<ul><li>Base SQLite: <code>data/history.db</code>.</li><li>Una fila por moneda en cada corrida de <code>main.py</code>.</li><li>Fecha y hora reales (<code>run_ts</code>, <code>run_iso</code>).</li><li>Se guardan precio, veredicto, sesgo, confianza, filtros, ADX, funding, POC, entrada, stop, TP, R:R, riesgo, tamaño, blackout y razones.</li><li>Los pares mock se guardan con <code>is_mock = 1</code> y se excluyen por defecto del rendimiento.</li></ul>
+<h3 id="12-2-metricas">12.2 Métricas</h3>
+<p>Para cada moneda se calcula:</p>
+<ul><li>Retorno del mercado (primera → última observación).</li><li>Máxima caída del mercado.</li><li>Retorno del bot con <code>ESPERAR = fuera</code>.</li><li>Retorno del bot manteniendo posición en <code>ESPERAR</code>.</li><li>Número de trades, acierto, trade medio y profit factor.</li><li>Retorno medio y acierto hacia adelante a <strong>15 min, 1 h y 4 h</strong> para LONG y SHORT.</li><li>Cuenta dimensionada con $20, margen 50 %, 3x y R:R 2.</li></ul>
+<h3 id="12-3-modelo-de-la-cuenta-historica">12.3 Modelo de la cuenta histórica</h3>
+<ul><li>Cada moneda se evalúa con una <strong>cuenta independiente de $20</strong>; no es una cartera combinada.</li><li>Entra al precio de la observación cuando aparece LONG/SHORT.</li><li>Cierra al cambiar la señal o al final del historial.</li><li>El stop sale de la fila histórica; si falta, se usa 1 %.</li><li>El TP 2R se muestra como referencia y <strong>no se asume alcanzado</strong>.</li><li>No se simulan stops, take profits ni liquidaciones; por eso el resultado histórico no es comparable con la demo.</li><li>No se descuentan comisiones ni funding.</li></ul>
+<h3 id="12-4-profit-factor">12.4 Profit factor</h3>
+<p>Si no hay pérdidas y sí ganancias, el profit factor es infinito. Para evitar <code>Infinity</code> en JSON se publica:</p>
+<pre><code class="language-json">{ &quot;profit_factor_infinite&quot;: true, &quot;profit_factor&quot;: null }</code></pre>
+<h2 id="13-demo-paper-trading">13. Demo paper trading</h2>
+<p>La demo es una <strong>cuenta virtual combinada de $20</strong>. Usa precios reales, pero no envía órdenes ni usa claves API para operar.</p>
+<h3 id="13-1-apertura">13.1 Apertura</h3>
+<ul><li>Se abre cuando el análisis entrega LONG/SHORT y no hay posición en esa moneda.</li><li>Precio de entrada: <strong>último ticker público</strong> de BingX; si falla, el precio del análisis.</li><li>Stop: el stop estructural del análisis. Si el precio ya lo rebasó, <strong>no abre</strong>.</li><li>TP: se recalcula a <strong>2R desde la entrada real</strong> para no deformar el R:R.</li><li>Margen: <code>min(50 % del balance, margen disponible)</code>.</li><li>Nocional: margen × 3.</li><li>Máximo: <strong>2 posiciones</strong>.</li><li>Liquidez: margen aislado; la pérdida máxima simulada por posición es su margen.</li><li>Los pares mock se ignoran.</li></ul>
+<h3 id="13-2-cierre">13.2 Cierre</h3>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>Condición</th>
+<th>Precio de cierre</th>
+</tr></thead><tbody>
+<tr>
+<td>Stop loss</td>
+<td>Precio observado (puede haber hueco)</td>
+</tr>
+<tr>
+<td>Take profit</td>
+<td>Nivel de TP</td>
+</tr>
+<tr>
+<td>Liquidación</td>
+<td>Precio de liquidación aproximado</td>
+</tr>
+<tr>
+<td>Cambio de señal</td>
+<td>Precio observado</td>
+</tr>
+<tr>
+<td>Cualquier otro veredicto (<code>ESPERAR</code>, <code>NO OPERAR</code>)</td>
+<td>Precio observado</td>
+</tr>
+</tbody></table></div>
+<p>Tras un cierre por stop, TP o liquidación, la misma moneda no reabre durante <strong>60 minutos</strong> (<code>DEMO_REENTRY_COOLDOWN_MIN</code>).</p>
+<h3 id="13-3-monitor-de-1-minuto">13.3 Monitor de 1 minuto</h3>
+<ul><li>Revisa solo stop, TP y liquidación de posiciones abiertas.</li><li>No abre posiciones ni reanaliza.</li><li>Actualiza el PnL no realizado y el <code>updated_at</code> de la cuenta.</li><li>Usa un bloqueo <code>flock</code> para no chocar con la corrida de 15 minutos.</li><li>Sin comisiones, funding ni slippage; la liquidación es una aproximación.</li></ul>
+<h3 id="13-4-idempotencia">13.4 Idempotencia</h3>
+<p>La corrida de 15 minutos procesa cada <code>run_ts</code> una sola vez. Si se ejecuta dos veces con el mismo estado, no duplica entradas ni cierres. <code>--force</code> permite reprocesar.</p>
+<h2 id="14-cadencia-y-latencias">14. Cadencia y latencias</h2>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>Proceso</th>
+<th>Frecuencia</th>
+<th>Observación</th>
+</tr></thead><tbody>
+<tr>
+<td>Análisis y demo</td>
+<td>15 min</td>
+<td>La señal usa velas 4H cerradas</td>
+</tr>
+<tr>
+<td>Monitor de stop/TP</td>
+<td>1 min</td>
+<td>Solo posiciones abiertas</td>
+</tr>
+<tr>
+<td>Publicación del dashboard</td>
+<td>15 min</td>
+<td>GitHub Pages puede cachear hasta 10 min</td>
+</tr>
+<tr>
+<td>Precisión del timer de análisis</td>
+<td>±1 min</td>
+<td>Puede retrasar la corrida</td>
+</tr>
+<tr>
+<td>Precisión del monitor</td>
+<td>20 s</td>
+<td>Más margen de puntualidad</td>
+</tr>
+</tbody></table></div>
+<p>Consecuencias:</p>
+<ul><li>La <strong>entrada</strong> puede llegar hasta ~15 minutos después del cierre 4H, más la precisión del timer y el tiempo de ejecución.</li><li>La <strong>salida</strong> se revisa cada minuto, pero no tick a tick: un mechazo dentro de ese minuto puede no detectarse.</li><li><code>Linger=no</code>: si se cierra la sesión de usuario, los servicios se detienen.</li><li><code>Persistent=no</code>: si el equipo está apagado o suspendido, no se recuperan las corridas perdidas.</li></ul>
+<h2 id="15-parametros-vigentes">15. Parámetros vigentes</h2>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>Parámetro</th>
+<th style="text-align:right">Valor</th>
+<th>Dónde se usa</th>
+</tr></thead><tbody>
+<tr>
+<td><code>ACCOUNT_BALANCE</code></td>
+<td style="text-align:right">20</td>
+<td>RiskGuard e historial</td>
+</tr>
+<tr>
+<td><code>MAX_RISK_PERCENT</code></td>
+<td style="text-align:right">50</td>
+<td>Margen por operación</td>
+</tr>
+<tr>
+<td><code>MIN_RR_RATIO</code></td>
+<td style="text-align:right">2.0</td>
+<td>R:R mínimo</td>
+</tr>
+<tr>
+<td><code>LEVERAGE</code></td>
+<td style="text-align:right">3</td>
+<td>Nocional</td>
+</tr>
+<tr>
+<td><code>MAX_CONCURRENT_SIGNALS</code></td>
+<td style="text-align:right">2</td>
+<td><strong>No aplicado</strong></td>
+</tr>
+<tr>
+<td><code>TRADING_PAIRS</code></td>
+<td style="text-align:right">3 pares</td>
+<td><strong>No aplicado</strong>; pares fijos</td>
+</tr>
+<tr>
+<td><code>SIGNAL_COOLDOWN_HOURS</code></td>
+<td style="text-align:right">4</td>
+<td><strong>No aplicado</strong>; cooldown fijo</td>
+</tr>
+<tr>
+<td><code>DASHBOARD_PORT</code></td>
+<td style="text-align:right">8091</td>
+<td>Dashboard local</td>
+</tr>
+<tr>
+<td><code>DEMO_BALANCE</code></td>
+<td style="text-align:right">20</td>
+<td>Cuenta demo</td>
+</tr>
+<tr>
+<td><code>DEMO_MARGIN_PCT</code></td>
+<td style="text-align:right">50</td>
+<td>Margen demo</td>
+</tr>
+<tr>
+<td><code>DEMO_LEVERAGE</code></td>
+<td style="text-align:right">3</td>
+<td>Apalancamiento demo</td>
+</tr>
+<tr>
+<td><code>DEMO_MAX_POSITIONS</code></td>
+<td style="text-align:right">2</td>
+<td>Máximo de posiciones</td>
+</tr>
+<tr>
+<td><code>DEMO_RR</code></td>
+<td style="text-align:right">2</td>
+<td>TP demo</td>
+</tr>
+<tr>
+<td><code>DEMO_REENTRY_COOLDOWN_MIN</code></td>
+<td style="text-align:right">60</td>
+<td>Bloqueo tras stop/TP/liq</td>
+</tr>
+<tr>
+<td><code>MIN_FILTERS_FOR_SIGNAL</code></td>
+<td style="text-align:right">5</td>
+<td>Umbral de veredicto</td>
+</tr>
+<tr>
+<td><code>COOLDOWN_HOURS</code></td>
+<td style="text-align:right">4</td>
+<td>Notificaciones Telegram</td>
+</tr>
+<tr>
+<td>ADX clave</td>
+<td style="text-align:right">23</td>
+<td>F2</td>
+</tr>
+<tr>
+<td>Pendiente ADX</td>
+<td style="text-align:right">±0,1</td>
+<td>F2</td>
+</tr>
+<tr>
+<td>Distancia POC</td>
+<td style="text-align:right">≤ 1,0 %</td>
+<td>F4</td>
+</tr>
+<tr>
+<td>Momentum F5</td>
+<td style="text-align:right">&gt; 0,15 % con squeeze, o &gt; 0,5 %</td>
+<td>F5</td>
+</tr>
+<tr>
+<td>Momentum F6</td>
+<td style="text-align:right">&lt; 1,0 % con squeeze</td>
+<td>F6</td>
+</tr>
+</tbody></table></div>
+<h2 id="16-checklist-de-una-senal-operable">16. Checklist de una señal operable</h2>
+<p>Para que una señal pase a la demo debe cumplir <strong>todo</strong> esto:</p>
+<ol><li>Datos 4H reales (no mock) y velas cerradas.</li><li>Sin blackout macro activo.</li><li>Al menos <strong>5/7</strong> filtros.</li><li>F1 y F3 alineados en la misma dirección (sesgo).</li><li>Stop en el lado correcto y distinto de la entrada.</li><li>R:R contra TP2 <strong>≥ 2</strong>.</li><li>RiskGuard sin bloqueo.</li><li>En la demo: slot libre, margen disponible y sin cooldown de reentrada.</li></ol>
+<h2 id="17-hallazgos-y-puntos-a-revisar">17. Hallazgos y puntos a revisar</h2>
+<p>Esta sección es la más útil para analizar el sistema. No son cambios aplicados; son observaciones sobre el comportamiento actual.</p>
+<h3 id="17-1-el-1h-no-participa-en-la-decision">17.1 El 1H no participa en la decisión</h3>
+<p>El sistema descarga y muestra 1H, pero el veredicto se decide solo con 4H, 1D y BTC. La etiqueta “1H confirmación” es aspiracional: <strong>hoy no confirma nada</strong>. Si se quiere usar como confirmación, hay que definir una regla explícita y aplicarla.</p>
+<h3 id="17-2-max-risk-percent-no-es-el-riesgo">17.2 <code>MAX_RISK_PERCENT</code> no es el riesgo</h3>
+<p>Vale 50, pero se usa como <strong>margen</strong>. El riesgo real al stop es <code>1,5 × stop_pct</code> con 3x. Un stop del 6,93 % implica ~10,4 % de la cuenta por posición, no 50 %. El nombre induce a error y conviene separar “margen” de “riesgo máximo”.</p>
+<h3 id="17-3-dos-posiciones-pueden-consumir-el-100-del-margen">17.3 Dos posiciones pueden consumir el 100 % del margen</h3>
+<p>Cada posición usa 50 % del balance; con dos, el margen total llega al 100 % y el nocional al 300 % del balance. No hay un tope de riesgo combinado. Con stops del 6,93 %, dos pérdidas simultáneas cuestan ~20,8 % de la cuenta. <code>MAX_CONCURRENT_SIGNALS</code> no se aplica.</p>
+<h3 id="17-4-el-blackout-cierra-posiciones-en-la-demo">17.4 El blackout cierra posiciones en la demo</h3>
+<p>Durante un blackout, el veredicto es <code>NO OPERAR</code>; la demo trata cualquier veredicto distinto a la dirección abierta como salida. Esto puede cerrar una posición por un evento macro, no por precio. Es una decisión de riesgo defendible, pero debe ser explícita: ¿el blackout bloquea entradas nuevas o también fuerza salidas?</p>
+<h3 id="17-5-historial-y-demo-no-son-comparables">17.5 Historial y demo no son comparables</h3>
+<ul><li>Historial: una cuenta de $20 <strong>por moneda</strong>, sin stops/TP, cierre al cambiar la señal.</li><li>Demo: una cuenta de $20 <strong>combinada</strong>, con stop, TP, liquidación y monitor.</li></ul>
+<p>Los resultados de la tabla de rendimiento no deben leerse como el resultado esperado de la demo.</p>
+<h3 id="17-6-f6-y-la-doble-contabilidad-del-momentum">17.6 F6 y la doble contabilidad del momentum</h3>
+<p>F1, F5 y F6 usan el mismo Squeeze. F6 puede pasar con cualquier <code>bias</code> no neutral, incluso si el squeeze se resolvió en contra de la tendencia. Esto hace que 5/7 sea más fácil de alcanzar de lo que sugiere el número, y puede sobreponderar el momentum frente a estructura o volumen.</p>
+<h3 id="17-7-f2-acepta-adx-descendente">17.7 F2 acepta ADX descendente</h3>
+<p><code>ADX &gt; 23</code> con pendiente descendente cuenta como fuerza confirmada. En lectura clásica, un ADX alto pero cayendo puede ser agotamiento. Conviene decidir si F2 debe exigir pendiente ascendente o si la descendente es válida para la estrategia.</p>
+<h3 id="17-8-f7-es-no-conflicto-no-alineacion-triple">17.8 F7 es “no conflicto”, no alineación triple</h3>
+<p>Si el 1D está en <code>rango</code>, F7 puede pasar con tal de que BTC no vaya en contra de la 4H. La etiqueta del mensaje dice “alineado con 1D”, pero la condición real es más laxa.</p>
+<h3 id="17-9-funding-y-open-interest-no-se-usan">17.9 Funding y Open Interest no se usan</h3>
+<p>Se descargan y se muestran, pero no entran en ningún filtro ni en el sizing. Si se quieren usar como veto o confirmación, hay que definir la regla y documentarla.</p>
+<h3 id="17-10-configuracion-declarada-que-no-se-aplica">17.10 Configuración declarada que no se aplica</h3>
+<ul><li><code>MAX_CONCURRENT_SIGNALS=2</code>: no se lee.</li><li><code>TRADING_PAIRS</code>: no se lee; los pares están fijos.</li><li><code>SIGNAL_COOLDOWN_HOURS=4</code>: no se lee; el cooldown está fijo.</li><li><code>signal_state.json</code>: se escribe en un caso limitado y no se usa para decidir.</li><li><code>.env.example</code>: sigue mostrando <code>ACCOUNT_BALANCE=10000</code> y <code>MAX_RISK_PERCENT=1.0</code>, que no reflejan la configuración actual.</li></ul>
+<h3 id="17-11-latencias-y-disponibilidad">17.11 Latencias y disponibilidad</h3>
+<ul><li>Entrada: hasta ~15 min después del cierre 4H, más precisión del timer.</li><li>Salida: hasta ~1 min, sin vigilancia tick a tick.</li><li><code>Linger=no</code>: los servicios mueren al cerrar sesión.</li><li>Sin equipo encendido 24/7 o VPS, hay huecos.</li><li>GitHub Pages puede mostrar datos hasta 10 min atrasados; el dashboard local va al día.</li></ul>
+<h3 id="17-12-costes-y-supuestos-optimistas">17.12 Costes y supuestos optimistas</h3>
+<p>La demo y el historial no descuentan comisiones, funding ni slippage. La liquidación es una aproximación de margen aislado (<code>1/apalancamiento</code>) e ignora margen de mantenimiento y tarifas. En real, el resultado sería peor.</p>
+<h3 id="17-13-fallback-a-mock">17.13 Fallback a mock</h3>
+<p>Si la API falla o falta una vela, el análisis puede devolver mock. La demo lo ignora y el historial lo excluye, pero el dashboard puede mostrar un veredicto con datos mock. Hay que revisar siempre la fuente (<code>BingX</code> vs <code>MOCK</code>).</p>
+<h3 id="17-14-notificaciones-sin-cierres">17.14 Notificaciones sin cierres</h3>
+<p>Telegram avisa de entradas nuevas, pero no de cierres de la demo. Para operar con disciplina, conviene un aviso de cierre o un resumen periódico.</p>
+<h3 id="17-15-seguridad">17.15 Seguridad</h3>
+<p>El documento no contiene claves. La clave de BingX que se compartió en el chat debe rotarse y configurarse con permiso de <strong>solo lectura</strong>, sin retiro y con IP whitelist. El código no tiene funciones de órdenes, pero la clave sigue siendo un secreto.</p>
+<h2 id="18-ejemplo-numerico-completo">18. Ejemplo numérico completo</h2>
+<p>Supongamos un SHORT con entrada $100, stop $106 y TP $88, con cuenta de $20, margen 50 %, 3x y R:R 2.</p>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>Concepto</th>
+<th>Cálculo</th>
+<th style="text-align:right">Resultado</th>
+</tr></thead><tbody>
+<tr>
+<td>Margen</td>
+<td>$20 × 50 %</td>
+<td style="text-align:right">$10,00</td>
+</tr>
+<tr>
+<td>Nocional</td>
+<td>$10 × 3</td>
+<td style="text-align:right">$30,00</td>
+</tr>
+<tr>
+<td>Cantidad</td>
+<td>$30 / $100</td>
+<td style="text-align:right">0,30</td>
+</tr>
+<tr>
+<td>Distancia al stop</td>
+<td>($106 − $100) / $100</td>
+<td style="text-align:right">6,00 %</td>
+</tr>
+<tr>
+<td>Riesgo al stop</td>
+<td>$30 × 6 %</td>
+<td style="text-align:right">$1,80</td>
+</tr>
+<tr>
+<td>Riesgo sobre cuenta</td>
+<td>$1,80 / $20</td>
+<td style="text-align:right">9,00 %</td>
+</tr>
+<tr>
+<td>TP 2R</td>
+<td>$100 − 2 × $6</td>
+<td style="text-align:right">$88,00</td>
+</tr>
+<tr>
+<td>Ganancia en TP</td>
+<td>2 × $1,80</td>
+<td style="text-align:right">+$3,60</td>
+</tr>
+<tr>
+<td>Retorno en TP</td>
+<td>$3,60 / $20</td>
+<td style="text-align:right">+18,00 %</td>
+</tr>
+<tr>
+<td>Liquidación SHORT</td>
+<td>$100 × (1 + 1/3)</td>
+<td style="text-align:right">$133,33</td>
+</tr>
+</tbody></table></div>
+<p>Si se abren dos posiciones con el mismo riesgo, el riesgo combinado es <strong>$3,60 (18 %)</strong>; con stops del 6,93 %, <strong>$4,16 (20,8 %)</strong>.</p>
+<h2 id="19-glosario">19. Glosario</h2>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>Término</th>
+<th>Definición</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>4H gatillo</strong></td>
+<td>Marco que genera la señal principal</td>
+</tr>
+<tr>
+<td><strong>1D contexto</strong></td>
+<td>Marco mayor usado solo en F7</td>
+</tr>
+<tr>
+<td><strong>Squeeze</strong></td>
+<td>Compresión de volatilidad Bollinger dentro de Keltner</td>
+</tr>
+<tr>
+<td><strong>POC</strong></td>
+<td>Precio con mayor volumen acumulado en el perfil</td>
+</tr>
+<tr>
+<td><strong>ADX</strong></td>
+<td>Fuerza de tendencia; no indica dirección</td>
+</tr>
+<tr>
+<td><strong>Sesgo</strong></td>
+<td>Dirección que exige coincidencia de momentum y EMAs</td>
+</tr>
+<tr>
+<td><strong>R</strong></td>
+<td>Distancia de entrada a stop; 2R es el doble</td>
+</tr>
+<tr>
+<td><strong>Margen</strong></td>
+<td>Capital bloqueado como garantía; no es la pérdida máxima en un gap</td>
+</tr>
+<tr>
+<td><strong>Nocional</strong></td>
+<td>Tamaño de la posición: margen × apalancamiento</td>
+</tr>
+<tr>
+<td><strong>Profit factor</strong></td>
+<td>Ganancias brutas / pérdidas brutas</td>
+</tr>
+<tr>
+<td><strong>MDD</strong></td>
+<td>Máxima caída desde un máximo de equity</td>
+</tr>
+<tr>
+<td><strong>Paper trading</strong></td>
+<td>Simulación con precios reales, sin órdenes reales</td>
+</tr>
+<tr>
+<td><strong>Blackout</strong></td>
+<td>Ventana alrededor de un evento macro en la que no se opera</td>
+</tr>
+</tbody></table></div>
+<h2 id="20-archivos-de-referencia">20. Archivos de referencia</h2>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>Archivo</th>
+<th>Contenido</th>
+</tr></thead><tbody>
+<tr>
+<td><code>main.py</code></td>
+<td>Análisis, 7 filtros, veredicto, persistencia</td>
+</tr>
+<tr>
+<td><code>data_fetcher.py</code></td>
+<td>Velas, EMA, Squeeze, ADX, VPVR, contexto BTC</td>
+</tr>
+<tr>
+<td><code>risk_guard.py</code></td>
+<td>Validación, margen, nocional, riesgo y R:R</td>
+</tr>
+<tr>
+<td><code>calendar_fetcher.py</code></td>
+<td>Calendario macro y ventanas de blackout</td>
+</tr>
+<tr>
+<td><code>notifier.py</code></td>
+<td>Mensajes de Telegram y cooldown</td>
+</tr>
+<tr>
+<td><code>history_store.py</code></td>
+<td>Esquema y registro SQLite</td>
+</tr>
+<tr>
+<td><code>history_report.py</code></td>
+<td>Métricas de rendimiento por moneda</td>
+</tr>
+<tr>
+<td><code>demo_trader.py</code></td>
+<td>Cuenta demo, monitor de 1 min y bloqueo</td>
+</tr>
+<tr>
+<td><code>dashboard_server.py</code></td>
+<td>Dashboard local y API de estado</td>
+</tr>
+<tr>
+<td><code>publish_site.py</code></td>
+<td>Publicación en GitHub Pages</td>
+</tr>
+<tr>
+<td><code>AGENTS.md</code></td>
+<td>Reglas del proyecto: solo lectura, sin órdenes</td>
+</tr>
+</tbody></table></div>
+<h2 id="21-conclusion">21. Conclusión</h2>
+<p>La implementación es coherente con la estructura de Trading Latino: 4H como gatillo, 1D como contexto, 7 filtros, sesgo por momentum + EMAs y gestión de riesgo determinista. La demo permite observar el comportamiento sin riesgo real y el monitor de 1 minuto reduce el problema de las salidas lentas.</p>
+<p>Los puntos que más pueden distorsionar el análisis son:</p>
+<ol><li><strong>El 1H no se usa</strong>, aunque se presente como confirmación.</li><li><strong>El 50 % es margen, no riesgo</strong>; el riesgo real por operación es menor, pero dos posiciones pueden sumar ~20 % de la cuenta.</li><li><strong>No hay tope de riesgo combinado</strong> y <code>MAX_CONCURRENT_SIGNALS</code> no se aplica.</li><li><strong>El blackout cierra posiciones en la demo</strong>, no solo bloquea entradas.</li><li><strong>Historial y demo usan modelos de cuenta distintos</strong>, así que no son comparables.</li><li><strong>F1/F5/F6 están correlacionados</strong>, lo que facilita alcanzar 5/7.</li><li><strong>Faltan costes reales</strong>: comisiones, funding y slippage.</li></ol>
+<blockquote><strong>Recordatorio:</strong> este documento describe una simulación. Para operar en real habría que cambiar el alcance del proyecto, añadir ejecución y gestión de órdenes, y validar el sistema con datos fuera de muestra. No es asesoramiento financiero. Rota la clave de BingX expuesta y usa solo permisos de lectura.</blockquote>
+</main>
+</body>
+</html>
