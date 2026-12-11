@@ -146,8 +146,8 @@
   <div>Sistema 100% solo lectura · sin ejecución de órdenes</div>
   <div><a href="./">📊 Dashboard</a> ·
     <a href="#" onclick="location.replace(location.pathname + '?t=' + Date.now()); return false;">↻ recargar</a></div>
-  <div>build 2026-12-11a · 4H gatillo · 1D contexto · 1H confirmación ·
-    PnL con cuenta $20 / riesgo 50% · Análisis automático, no es asesoramiento financiero.</div>
+  <div>build 2026-12-11b · 4H gatillo · 1D contexto · 1H confirmación ·
+    PnL $20 · riesgo obj 50% · apal. 3x · R:R 2 · Análisis automático, no es asesoramiento financiero.</div>
 </div>
 
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
@@ -242,7 +242,7 @@ function renderPerformance(state){
   const first = syms[0];
   const last = syms[syms.length - 1];
   const rm = perf.risk_model || (syms.find(s => s.risk) || {}).risk || {};
-  const rmTxt = `$${Number(rm.balance ?? 20).toFixed(2)} por moneda · riesgo ${Number(rm.risk_percent ?? 50).toFixed(0)}% · objetivo ${Number(rm.rr_target ?? 3).toFixed(0)}R`;
+  const rmTxt = `$${Number(rm.balance ?? 20).toFixed(2)} por moneda · riesgo objetivo ${Number(rm.risk_percent ?? 50).toFixed(0)}% · apal. ${Number(rm.leverage ?? 3).toFixed(0)}x · R:R ${Number(rm.rr_target ?? 2).toFixed(0)}R`;
   el.innerHTML = `<div class="perf-wrap"><table class="perf">
       <thead><tr>
         <th>Moneda</th><th>Mercado</th><th>Bot</th><th>PnL</th><th>Trades</th>
@@ -259,7 +259,7 @@ function renderPerformance(state){
         <tbody>${tradeRows}</tbody>
       </table></div>
     </details>` : ""}
-    <div class="legend">Bot = seguir LONG/SHORT y quedar fuera en ESPERAR (1x). PnL = cuenta de ${rmTxt}, con el stop guardado al entrar; el saldo se compone operación a operación. El objetivo 3R es referencia y no se asume alcanzado. Sin comisiones, funding ni apalancamiento explícito.
+    <div class="legend">Bot = seguir LONG/SHORT y quedar fuera en ESPERAR (1x). PnL = cuenta de ${rmTxt}; el nocional se limita a balance × apalancamiento, así que en stops estrechos el riesgo real queda por debajo del 50% objetivo. Salida al cambiar la señal; el objetivo ${Number(rm.rr_target ?? 2).toFixed(0)}R es referencia y no se asume alcanzado. Sin comisiones ni funding.
       LONG/SHORT 1h = retorno medio 1 h tras la señal (acierto entre paréntesis).</div>`;
 }
 function tfRow(p){
@@ -309,8 +309,10 @@ function render(state){
         <div class="row"><span>Stop</span><b class="down">$${px(p.stop_loss)}</b></div>
         <div class="row"><span>Target</span><b class="up">$${px(p.take_profit)}</b></div>
         <div class="row"><span>R:R</span><b>${p.rr_ratio != null ? Number(p.rr_ratio).toFixed(2) : "—"}</b></div>
-        <div class="row"><span>Riesgo cuenta</span><b>${p.riesgo_pct != null ? Number(p.riesgo_pct).toFixed(2) + "%" : "—"}</b></div>
+        <div class="row"><span>Riesgo real</span><b>${p.riesgo_pct != null ? Number(p.riesgo_pct).toFixed(2) + "%" : "—"}</b></div>
+        <div class="row"><span>Riesgo objetivo</span><b>${p.riesgo_objetivo_pct != null ? Number(p.riesgo_objetivo_pct).toFixed(0) + "%" : "—"}</b></div>
         <div class="row"><span>Stop %</span><b>${p.stop_pct != null ? Number(p.stop_pct).toFixed(2) + "%" : "—"}</b></div>
+        <div class="row"><span>Apalancamiento</span><b>${p.apalancamiento_real != null ? Number(p.apalancamiento_real).toFixed(2) + "x" : "—"}${p.apalancamiento != null ? ` <small>(máx ${Number(p.apalancamiento).toFixed(0)}x)</small>` : ""}</b></div>
         <div class="row"><span>Tamaño nocional</span><b>${p.tamaño_usd != null ? "$" + Number(p.tamaño_usd).toLocaleString("en-US", {maximumFractionDigits:0}) : "—"}</b></div>
       </div>` : "";
 
