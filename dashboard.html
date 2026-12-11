@@ -161,7 +161,7 @@
   <div>Sistema 100% solo lectura · sin ejecución de órdenes</div>
   <div><a href="./">📊 Dashboard</a> ·
     <a href="#" onclick="location.replace(location.pathname + '?t=' + Date.now()); return false;">↻ recargar</a></div>
-  <div>build 2026-12-11d · 4H gatillo · 1D contexto · 1H confirmación ·
+  <div>build 2026-12-11e · 4H gatillo · 1D contexto · 1H confirmación ·
     PnL $20 · margen 50% · apal. 3x · R:R 2 · demo paper trading · Análisis automático, no es asesoramiento financiero.</div>
 </div>
 
@@ -353,7 +353,8 @@ function renderDemo(state){
         <tbody>${trRows}</tbody>
       </table></div></details>` : ""}
     <div class="legend">Paper trading local: usa precios reales, pero no envía órdenes ni usa claves API.
-      Margen aislado, sin comisiones ni funding. No es asesoramiento financiero.</div>`;
+      Margen aislado, sin comisiones ni funding. El monitor revisa stop/TP cada 1 min;
+      el análisis 4H corre cada 15 min. No es asesoramiento financiero.</div>`;
 }
 
 function tfRow(p){
