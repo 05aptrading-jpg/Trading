@@ -1,6 +1,6 @@
 {
-  "generated_at": 1796934386.578091,
-  "analysis_file_age_min": 6.8,
+  "generated_at": 1796965696.3471527,
+  "analysis_file_age_min": 528.6,
   "macro": {
     "blackout": false,
     "events": [
@@ -543,7 +543,7 @@
       "riesgo_pct": null,
       "tamaño_usd": null,
       "is_mock": false,
-      "cooldown_min": 73
+      "cooldown_min": 0
     },
     {
       "symbol": "ETHUSDT.P",
@@ -603,7 +603,7 @@
       "riesgo_pct": null,
       "tamaño_usd": null,
       "is_mock": false,
-      "cooldown_min": 217
+      "cooldown_min": 0
     },
     {
       "symbol": "HBARUSDT.P",
@@ -663,7 +663,7 @@
       "riesgo_pct": null,
       "tamaño_usd": null,
       "is_mock": false,
-      "cooldown_min": 105
+      "cooldown_min": 0
     }
   ],
   "performance": {
