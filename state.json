@@ -1,6 +1,6 @@
 {
-  "generated_at": 1796992220.5482714,
-  "analysis_file_age_min": 7.5,
+  "generated_at": 1796992450.8640108,
+  "analysis_file_age_min": 11.3,
   "macro": {
     "blackout": false,
     "events": [
@@ -511,7 +511,7 @@
       "apalancamiento_real": null,
       "tamaño_usd": null,
       "is_mock": true,
-      "cooldown_min": 53
+      "cooldown_min": 49
     },
     {
       "symbol": "ETHUSDT.P",
