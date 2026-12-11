@@ -1,6 +1,6 @@
 {
-  "generated_at": 1796999738.8698184,
-  "analysis_file_age_min": 10.1,
+  "generated_at": 1797000070.980293,
+  "analysis_file_age_min": 15.6,
   "macro": {
     "blackout": false,
     "events": [
@@ -531,7 +531,7 @@
       "apalancamiento_real": 3.0,
       "tamaño_usd": 30.0,
       "is_mock": false,
-      "cooldown_min": 182
+      "cooldown_min": 177
     },
     {
       "symbol": "ETHUSDT.P",
@@ -597,7 +597,7 @@
       "apalancamiento_real": null,
       "tamaño_usd": null,
       "is_mock": false,
-      "cooldown_min": 198
+      "cooldown_min": 193
     },
     {
       "symbol": "HBARUSDT.P",
@@ -894,8 +894,8 @@
     },
     "start_balance": 20.0,
     "balance": 20.0,
-    "equity": 20.1193,
-    "unrealized": 0.1193,
+    "equity": 20.2483,
+    "unrealized": 0.2483,
     "pnl_usd": 0.0,
     "return_pct": 0.0,
     "mdd": 0.0,
@@ -919,12 +919,12 @@
         "liq_price": 61950.4,
         "opened_ts": 1796998296.2668478,
         "opened_iso": "2026-12-11T08:11:36-06:00",
-        "last_price": 46278.0,
-        "unrealized_pnl": 0.1193
+        "last_price": 46078.2,
+        "unrealized_pnl": 0.2483
       }
     ],
     "last_trades": [],
-    "updated_at": "2026-12-11T08:35:10-06:00",
+    "updated_at": "2026-12-11T08:39:10-06:00",
     "last_run_iso": "2026-12-11T08:25:32-06:00"
   },
   "log": [
