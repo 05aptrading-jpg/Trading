@@ -65,6 +65,16 @@
   .kv div{display:flex; justify-content:space-between; gap:8px; border-bottom:1px dashed #182430; padding-bottom:3px}
   .kv span{color:var(--dim); font-size:11px}
   .kv b{font-weight:500; font-size:11.5px}
+  .demo-kv{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:6px 14px; margin-bottom:10px}
+  .demo-kv div{display:flex; justify-content:space-between; gap:8px; border-bottom:1px dashed #182430; padding-bottom:3px}
+  .demo-kv span{color:var(--dim); font-size:11px}
+  .demo-kv b{font-weight:500; font-size:11.5px}
+  .demo-pos{margin-top:8px}
+  .demo-pos summary{cursor:pointer; color:var(--dim); font-size:10.5px; list-style:none}
+  .demo-pos summary::-webkit-details-marker{display:none}
+  .demo-pos summary:before{content:"▸ "; color:#4ea1ff}
+  .demo-pos[open] summary:before{content:"▾ "}
+  .demo-pos table.perf{margin-top:8px}
   .up{color:var(--green)} .down{color:var(--red)} .neutral{color:var(--amber)}
 
   .plan{border:1px solid var(--line); border-radius:8px; padding:8px 10px; margin-bottom:10px; background:#0b1218}
@@ -133,6 +143,11 @@
 </div>
 
 <div class="panel">
+  <h2>Cuenta demo · paper trading (sin órdenes reales)</h2>
+  <div id="demo"><span class="badge">Sin actividad demo</span></div>
+</div>
+
+<div class="panel">
   <h2>Calendario macro · por importancia</h2>
   <div class="events" id="events"><span class="badge">Sin eventos próximos</span></div>
 </div>
@@ -146,8 +161,8 @@
   <div>Sistema 100% solo lectura · sin ejecución de órdenes</div>
   <div><a href="./">📊 Dashboard</a> ·
     <a href="#" onclick="location.replace(location.pathname + '?t=' + Date.now()); return false;">↻ recargar</a></div>
-  <div>build 2026-12-11c · 4H gatillo · 1D contexto · 1H confirmación ·
-    PnL $20 · margen 50% · apal. 3x · R:R 2 · Análisis automático, no es asesoramiento financiero.</div>
+  <div>build 2026-12-11d · 4H gatillo · 1D contexto · 1H confirmación ·
+    PnL $20 · margen 50% · apal. 3x · R:R 2 · demo paper trading · Análisis automático, no es asesoramiento financiero.</div>
 </div>
 
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
@@ -262,6 +277,85 @@ function renderPerformance(state){
     <div class="legend">Bot = seguir LONG/SHORT y quedar fuera en ESPERAR (1x). PnL = cuenta de ${rmTxt}: margen de $${(Number(rm.balance ?? 20) * Number(rm.risk_percent ?? 50) / 100).toFixed(2)} × apalancamiento = $${(Number(rm.balance ?? 20) * Number(rm.risk_percent ?? 50) / 100 * Number(rm.leverage ?? 3)).toFixed(2)} nocionales. El riesgo real al stop depende de la distancia del stop. Salida al cambiar la señal; el objetivo ${Number(rm.rr_target ?? 2).toFixed(0)}R es referencia y no se asume alcanzado. Sin comisiones ni funding.
       LONG/SHORT 1h = retorno medio 1 h tras la señal (acierto entre paréntesis).</div>`;
 }
+function renderDemo(state){
+  const el = document.getElementById("demo");
+  const d = state.demo || {};
+  if (!d.enabled || d.balance == null){
+    el.innerHTML = `<span class="badge warn">Demo no inicializada</span>
+      <div class="legend">Se activa con <code>main.py --demo</code> o el timer de 15 min.
+      100% simulado: no envía órdenes ni usa claves API.</div>`;
+    return;
+  }
+  const money = (v) => {
+    if (v === null || v === undefined || isNaN(v)) return "—";
+    const n = Number(v);
+    return (n > 0 ? "+$" : n < 0 ? "-$" : "$") + Math.abs(n).toFixed(2);
+  };
+  const model = d.model || {};
+  const pfTxt = d.profit_factor_infinite ? "∞"
+    : (d.profit_factor == null) ? "—"
+    : Number(d.profit_factor).toFixed(2);
+  const positions = d.positions || [];
+  const posRows = positions.map(p => {
+    const pnl = Number(p.unrealized_pnl || 0);
+    return `<tr>
+      <td class="coin">${esc(p.symbol)}</td>
+      <td class="${p.direction === "LONG" ? "up" : "down"}">${esc(p.direction)}</td>
+      <td>${px(p.entry)}</td>
+      <td>${px(p.last_price)}</td>
+      <td class="down">${px(p.stop_loss)}</td>
+      <td class="up">${px(p.take_profit)}</td>
+      <td>$${Number(p.margin_usd || 0).toFixed(2)}</td>
+      <td>$${Number(p.notional_usd || 0).toFixed(2)}</td>
+      <td class="${retCls(pnl)}">${money(pnl)}</td>
+    </tr>`;
+  }).join("");
+  const trades = (d.last_trades || []).slice().reverse();
+  const trRows = trades.map(t => {
+    const r = t.r_multiple == null ? "—" : (Number(t.r_multiple) > 0 ? "+" : "") + Number(t.r_multiple).toFixed(2) + "R";
+    return `<tr>
+      <td class="coin">${esc(t.symbol)}</td>
+      <td class="${t.direction === "LONG" ? "up" : "down"}">${esc(t.direction)}</td>
+      <td>${px(t.entry)}</td>
+      <td>${px(t.exit)}</td>
+      <td class="${retCls(t.r_multiple)}">${r}</td>
+      <td class="${retCls(t.pnl_usd)}">${money(t.pnl_usd)}</td>
+      <td class="sub">${esc(t.reason || "")}</td>
+    </tr>`;
+  }).join("");
+  const updated = d.updated_at
+    ? new Date(d.updated_at).toLocaleString("es-CL", {day:"2-digit", month:"short", hour:"2-digit", minute:"2-digit", hour12:false})
+    : "—";
+  const winTxt = d.win_rate == null ? "—" : (Number(d.win_rate) * 100).toFixed(1) + "%";
+
+  el.innerHTML = `
+    <div class="demo-kv">
+      <div><span>Saldo</span><b>$${Number(d.balance).toFixed(2)}</b></div>
+      <div><span>PnL</span><b class="${retCls(d.pnl_usd)}">${money(d.pnl_usd)}</b></div>
+      <div><span>Retorno</span><b class="${retCls(d.return_pct)}">${spct(d.return_pct)}</b></div>
+      <div><span>Equity</span><b>$${Number(d.equity).toFixed(2)}</b></div>
+      <div><span>No realizado</span><b class="${retCls(d.unrealized)}">${money(d.unrealized)}</b></div>
+      <div><span>MaxDD</span><b class="down">${spct(d.mdd)}</b></div>
+    </div>
+    <div class="perf-meta">Modelo: margen ${Number(model.margin_pct ?? 50).toFixed(0)}% ·
+      apal. ${Number(model.leverage ?? 3).toFixed(0)}x · máx ${Number(model.max_positions ?? 2).toFixed(0)} posiciones ·
+      R:R ${Number(model.rr_target ?? 2).toFixed(0)} · ${d.trades || 0} trades · acierto ${winTxt} ·
+      PF ${pfTxt} · actualizado ${updated}</div>
+    ${posRows ? `<details class="demo-pos" open><summary>Posiciones abiertas (${positions.length})</summary>
+      <div class="perf-wrap"><table class="perf">
+        <thead><tr><th>Moneda</th><th>Dir</th><th>Entrada</th><th>Último</th><th>Stop</th><th>TP</th><th>Margen</th><th>Nocional</th><th>PnL</th></tr></thead>
+        <tbody>${posRows}</tbody>
+      </table></div></details>`
+      : '<span class="badge">Sin posiciones abiertas</span>'}
+    ${trRows ? `<details class="demo-pos"><summary>Últimos trades (${trades.length})</summary>
+      <div class="perf-wrap"><table class="perf">
+        <thead><tr><th>Moneda</th><th>Dir</th><th>Entrada</th><th>Salida</th><th>R</th><th>PnL</th><th>Cierre</th></tr></thead>
+        <tbody>${trRows}</tbody>
+      </table></div></details>` : ""}
+    <div class="legend">Paper trading local: usa precios reales, pero no envía órdenes ni usa claves API.
+      Margen aislado, sin comisiones ni funding. No es asesoramiento financiero.</div>`;
+}
+
 function tfRow(p){
   const tf = p.timeframes || {};
   const names = {"4h":"4H", "1d":"1D", "1h":"1H"};
@@ -288,6 +382,7 @@ function esc(s){
 function render(state){
   const cards = document.getElementById("cards");
   renderPerformance(state);
+  renderDemo(state);
   if (!state.pairs || !state.pairs.length){
     cards.innerHTML = '<div class="panel err">Sin datos de análisis. Ejecuta <code>main.py</code> o espera al timer.</div>';
     return;
