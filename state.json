@@ -1,5 +1,5 @@
 {
-  "generated_at": 1797052750.9000978,
+  "generated_at": 1797053710.9144704,
   "analysis_file_age_min": 15.8,
   "macro": {
     "blackout": false,
@@ -17,9 +17,9 @@
         "previous": 9000,
         "actual": 9000,
         "unit": null,
-        "when": "en 3 d 8 h",
+        "when": "en 3 d 7 h",
         "date_label": "mar 15 dic 07:15",
-        "minutes_until": 4811,
+        "minutes_until": 4795,
         "blackout": false,
         "visible": true
       },
@@ -38,7 +38,7 @@
         "unit": null,
         "when": "en 3 d 8 h",
         "date_label": "mar 15 dic 07:30",
-        "minutes_until": 4826,
+        "minutes_until": 4810,
         "blackout": false,
         "visible": true
       },
@@ -57,7 +57,7 @@
         "unit": "%",
         "when": "en 3 d 8 h",
         "date_label": "mar 15 dic 07:30",
-        "minutes_until": 4826,
+        "minutes_until": 4810,
         "blackout": false,
         "visible": true
       },
@@ -76,7 +76,7 @@
         "unit": "%",
         "when": "en 4 d 8 h",
         "date_label": "mié 16 dic 07:30",
-        "minutes_until": 6266,
+        "minutes_until": 6250,
         "blackout": false,
         "visible": true
       },
@@ -93,9 +93,9 @@
         "previous": 76.4,
         "actual": null,
         "unit": "%",
-        "when": "en 4 d 9 h",
+        "when": "en 4 d 8 h",
         "date_label": "mié 16 dic 08:15",
-        "minutes_until": 6311,
+        "minutes_until": 6295,
         "blackout": false,
         "visible": true
       },
@@ -114,7 +114,7 @@
         "unit": null,
         "when": "en 4 d 9 h",
         "date_label": "mié 16 dic 08:45",
-        "minutes_until": 6341,
+        "minutes_until": 6325,
         "blackout": false,
         "visible": true
       },
@@ -133,7 +133,7 @@
         "unit": "%",
         "when": "en 4 d 9 h",
         "date_label": "mié 16 dic 09:00",
-        "minutes_until": 6356,
+        "minutes_until": 6340,
         "blackout": false,
         "visible": true
       },
@@ -152,7 +152,7 @@
         "unit": null,
         "when": "en 4 d 9 h",
         "date_label": "mié 16 dic 09:00",
-        "minutes_until": 6356,
+        "minutes_until": 6340,
         "blackout": false,
         "visible": true
       },
@@ -171,7 +171,7 @@
         "unit": "%",
         "when": "en 5 d 8 h",
         "date_label": "jue 17 dic 07:30",
-        "minutes_until": 7706,
+        "minutes_until": 7690,
         "blackout": false,
         "visible": true
       },
@@ -190,7 +190,7 @@
         "unit": "%",
         "when": "en 5 d 8 h",
         "date_label": "jue 17 dic 07:30",
-        "minutes_until": 7706,
+        "minutes_until": 7690,
         "blackout": false,
         "visible": true
       },
@@ -209,7 +209,7 @@
         "unit": null,
         "when": "en 5 d 8 h",
         "date_label": "jue 17 dic 07:30",
-        "minutes_until": 7706,
+        "minutes_until": 7690,
         "blackout": false,
         "visible": true
       },
@@ -228,7 +228,7 @@
         "unit": null,
         "when": "en 5 d 8 h",
         "date_label": "jue 17 dic 07:30",
-        "minutes_until": 7706,
+        "minutes_until": 7690,
         "blackout": false,
         "visible": true
       },
@@ -247,7 +247,7 @@
         "unit": "%",
         "when": "en 5 d 9 h",
         "date_label": "jue 17 dic 09:00",
-        "minutes_until": 7796,
+        "minutes_until": 7780,
         "blackout": false,
         "visible": true
       },
@@ -266,7 +266,7 @@
         "unit": null,
         "when": "en 5 d 10 h",
         "date_label": "jue 17 dic 10:00",
-        "minutes_until": 7856,
+        "minutes_until": 7840,
         "blackout": false,
         "visible": true
       },
@@ -285,7 +285,7 @@
         "unit": "$",
         "when": "en 6 d 8 h",
         "date_label": "vie 18 dic 07:30",
-        "minutes_until": 9146,
+        "minutes_until": 9130,
         "blackout": false,
         "visible": true
       },
@@ -304,7 +304,7 @@
         "unit": "%",
         "when": "en 6 d 9 h",
         "date_label": "vie 18 dic 09:00",
-        "minutes_until": 9236,
+        "minutes_until": 9220,
         "blackout": false,
         "visible": true
       },
@@ -323,7 +323,7 @@
         "unit": null,
         "when": "en 10 d 9 h",
         "date_label": "mar 22 dic 09:00",
-        "minutes_until": 14996,
+        "minutes_until": 14980,
         "blackout": false,
         "visible": true
       },
@@ -342,7 +342,7 @@
         "unit": "%",
         "when": "en 11 d 7 h",
         "date_label": "mié 23 dic 07:00",
-        "minutes_until": 16316,
+        "minutes_until": 16300,
         "blackout": false,
         "visible": true
       },
@@ -361,7 +361,7 @@
         "unit": "%",
         "when": "en 11 d 8 h",
         "date_label": "mié 23 dic 07:30",
-        "minutes_until": 16346,
+        "minutes_until": 16330,
         "blackout": false,
         "visible": true
       },
@@ -380,7 +380,7 @@
         "unit": "%",
         "when": "en 11 d 8 h",
         "date_label": "mié 23 dic 07:30",
-        "minutes_until": 16346,
+        "minutes_until": 16330,
         "blackout": false,
         "visible": true
       },
@@ -399,7 +399,7 @@
         "unit": "%",
         "when": "en 11 d 8 h",
         "date_label": "mié 23 dic 07:30",
-        "minutes_until": 16346,
+        "minutes_until": 16330,
         "blackout": false,
         "visible": true
       },
@@ -418,7 +418,7 @@
         "unit": "%",
         "when": "en 11 d 8 h",
         "date_label": "mié 23 dic 07:30",
-        "minutes_until": 16346,
+        "minutes_until": 16330,
         "blackout": false,
         "visible": true
       },
@@ -437,7 +437,7 @@
         "unit": null,
         "when": "en 27 d 8 h",
         "date_label": "vie 8 ene 07:30",
-        "minutes_until": 39386,
+        "minutes_until": 39370,
         "blackout": false,
         "visible": true
       },
@@ -456,13 +456,13 @@
         "unit": "%",
         "when": "en 27 d 8 h",
         "date_label": "vie 8 ene 07:30",
-        "minutes_until": 39386,
+        "minutes_until": 39370,
         "blackout": false,
         "visible": true
       }
     ],
     "active_events": [],
-    "minutes_to_next": 4466,
+    "minutes_to_next": 4450,
     "next_event": {
       "name": "Precios de productor (PPI)",
       "title": "PPI Ex Food Energy and Trade Services MoM",
@@ -478,7 +478,7 @@
       "unit": "%",
       "when": "en 3 d 8 h",
       "date_label": "mar 15 dic 07:30",
-      "minutes_until": 4826,
+      "minutes_until": 4810,
       "blackout": false,
       "visible": true
     },
@@ -503,8 +503,8 @@
       "current_price": 47451.4,
       "poc_price": 47446.3,
       "adx": 20.5,
-      "funding": 8.44e-05,
-      "open_interest": 729059756.6,
+      "funding": 8.1e-05,
+      "open_interest": 726090397.8,
       "btc_4h_pct": 0.010878,
       "btc_24h_pct": 0.000919,
       "timeframes": {
@@ -549,7 +549,7 @@
       "apalancamiento_real": null,
       "tamaño_usd": null,
       "is_mock": false,
-      "cooldown_min": 64
+      "cooldown_min": 48
     },
     {
       "symbol": "ETHUSDT.P",
@@ -569,8 +569,8 @@
       "current_price": 1457.04,
       "poc_price": 1407.33,
       "adx": 15.41,
-      "funding": 1e-05,
-      "open_interest": 251758547.5,
+      "funding": 8e-06,
+      "open_interest": 249756728.49,
       "btc_4h_pct": 0.010878,
       "btc_24h_pct": 0.000919,
       "timeframes": {
@@ -635,8 +635,8 @@
       "current_price": 0.0472,
       "poc_price": 0.04382,
       "adx": 14.6,
-      "funding": -4.2e-05,
-      "open_interest": 615926.61253,
+      "funding": -4e-05,
+      "open_interest": 618580.23056,
       "btc_4h_pct": 0.010878,
       "btc_24h_pct": 0.000919,
       "timeframes": {
@@ -685,8 +685,8 @@
     }
   ],
   "performance": {
-    "generated_at": 1797051801.595484,
-    "rows": 441,
+    "generated_at": 1797052760.1184123,
+    "rows": 444,
     "risk_model": {
       "balance": 20.0,
       "risk_percent": 50.0,
@@ -697,10 +697,10 @@
       {
         "symbol": "BTCUSDT.P",
         "coin": "BTC",
-        "observations": 149,
+        "observations": 150,
         "first_ts": 1796876670.4076777,
-        "last_ts": 1797051801.5559816,
-        "days": 2.0269808831479814,
+        "last_ts": 1797052760.0730217,
+        "days": 2.038074830370369,
         "market_return": -0.029391490397498,
         "market_mdd": -0.054912149547981626,
         "bot_return": -0.011926674789209168,
@@ -725,9 +725,9 @@
               "hit": 0.1590909090909091
             },
             "4h": {
-              "n": 73,
-              "mean": -0.002124045899886041,
-              "hit": 0.547945205479452
+              "n": 74,
+              "mean": -0.0022423362370141376,
+              "hit": 0.5405405405405406
             }
           }
         },
@@ -793,10 +793,10 @@
       {
         "symbol": "ETHUSDT.P",
         "coin": "ETH",
-        "observations": 148,
+        "observations": 149,
         "first_ts": 1796876670.4076777,
-        "last_ts": 1797051801.5559816,
-        "days": 2.0269808831479814,
+        "last_ts": 1797052760.0730217,
+        "days": 2.038074830370369,
         "market_return": -0.016244683005874005,
         "market_mdd": -0.035941798906206746,
         "bot_return": -0.005583353462852436,
@@ -821,7 +821,7 @@
               "hit": 0.0
             },
             "4h": {
-              "n": 2,
+              "n": 3,
               "mean": -0.005583353462852436,
               "hit": 0.0
             }
@@ -868,10 +868,10 @@
       {
         "symbol": "HBARUSDT.P",
         "coin": "HBAR",
-        "observations": 144,
+        "observations": 145,
         "first_ts": 1796876670.4076777,
-        "last_ts": 1797051801.5559816,
-        "days": 2.0269808831479814,
+        "last_ts": 1797052760.0730217,
+        "days": 2.038074830370369,
         "market_return": -0.0313974964087832,
         "market_mdd": -0.0584890333062551,
         "bot_return": -0.004843124868393334,
@@ -1006,8 +1006,8 @@
         "liquidated": false
       }
     ],
-    "updated_at": "2026-12-11T23:03:21-06:00",
-    "last_run_iso": "2026-12-11T23:03:21-06:00"
+    "updated_at": "2026-12-11T23:19:20-06:00",
+    "last_run_iso": "2026-12-11T23:19:20-06:00"
   },
   "log": [
     "ccxt error: bingx GET https://open-api.bingx.com/openApi/wallets/v1/capital/config/getall?timestamp=<redacted>",
